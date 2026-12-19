@@ -19,7 +19,7 @@ final class AttachedSheetTracker {
 
   /// Called with `true` when a sheet begins on the window and `false` when it ends.
   private let onChange: @MainActor (Bool) -> Void
-  private var observers: [any NSObjectProtocol] = []
+  private var observers: [NotificationCenter.ObservationToken] = []
 
   init(onChange: @escaping @MainActor (Bool) -> Void) {
     self.onChange = onChange
@@ -33,14 +33,14 @@ final class AttachedSheetTracker {
     stopObserving()
     guard let window else { return }
     let center = NotificationCenter.default
-    let changes: [(Notification.Name, Bool)] = [
-      (NSWindow.willBeginSheetNotification, true), (NSWindow.didEndSheetNotification, false),
+    observers = [
+      center.addObserver(of: window, for: .willBeginSheet) { [weak self] _ in
+        self?.onChange(true)
+      },
+      center.addObserver(of: window, for: .didEndSheet) { [weak self] _ in
+        self?.onChange(false)
+      },
     ]
-    observers = changes.map { name, isAttached in
-      center.addObserver(forName: name, object: window, queue: .main) { [weak self] _ in
-        MainActor.assumeIsolated { self?.onChange(isAttached) }
-      }
-    }
   }
 
   private func stopObserving() {
