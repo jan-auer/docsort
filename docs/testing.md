@@ -61,8 +61,9 @@ scanned, archive indexed). Say which tests ran and which are written but unrun.
 
 Xcode's MCP server (`xcrun mcpbridge`, registered in `.mcp.json`) is used only for `RenderPreview`, to see a
 `#Preview` as a PNG without launching the app, and for `DocumentationSearch`, plus the workspace tools below and
-read-only ones such as `XcodeRefreshCodeIssuesInFile`. Its build, run and test tools are switched off in `.claude/settings.json` (a build started seconds after a file
-change can miss it and still report success), and so are its device, debugger and project-editing tools.
+read-only ones such as `XcodeRefreshCodeIssuesInFile`. Its build, run and test tools are switched off in
+`.claude/settings.json` (a build started seconds after a file change can miss it and still report success), and so
+are its device, debugger and project-editing tools.
 
 1. `XcodeOpenWorkspace` with the absolute path of this worktree's `Docsort.xcodeproj`; it returns a
    `workspaceIdentifier`. Never open another worktree's project.
