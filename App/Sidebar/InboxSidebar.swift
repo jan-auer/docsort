@@ -114,13 +114,15 @@ struct InboxSidebar: View {
     }
   }
 
-  /// The context menu of the file row `id`: Open, Reveal in Finder and Move to Trash for an unhandled file, Open,
-  /// Reveal in Finder and Move Back to Inbox for a filed one, Put Back for a trashed one.
+  /// The context menu of the file row `id`: Open, Reveal in Finder, Copy Path and Move to Trash for an unhandled file,
+  /// Open, Reveal in Finder, Copy Path (of its place in the archive) and Move Back to Inbox for a filed one, Put Back
+  /// for a trashed one.
   @ViewBuilder private func rowMenu(for id: InboxItemID) -> some View {
     if let file = model.file(id) {
       if !file.isTrashed {
         Button("Open") { FileActions.open(file.url) }
         Button("Reveal in Finder") { FileActions.revealInFinder(file.url) }
+        Button("Copy Path") { FileActions.copy(FileLocation.path(of: file.url)) }
         Divider()
       }
       switch file.returnToInboxAction {
