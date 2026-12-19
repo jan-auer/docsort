@@ -15,13 +15,15 @@ work.
 - A brief names the goal, the files or area, what is already decided or ruled out, and what done looks like. Point to
   `docs/decisions.md` entries by slug instead of restating them.
 - Yours to do: talking with the user, deciding how to split the work and in which order, keeping track of what runs
-  where, recording decisions, and landing.
+  where, getting decisions recorded, and landing.
 - Check a report cheaply before you relay it (the commit exists and is the branch head, the checks it names ran); don't
   redo the work.
 - Tell the user what they need, briefly: decisions that are theirs (one question at a time, with your
   recommendation), what landed, what isn't verified, how to try something visible.
-- Record a decision in `docs/decisions.md` as soon as the user settles it, so it survives when your context is
-  compacted.
+- When the user settles a decision, hand it right away to the worker it belongs to (or put it in the brief of the
+  session you start for it), to record on its branch. If none fits, as an exception to handing everything off, commit
+  it to master yourself or through a subagent briefed to commit it on master in the main checkout (decision
+  `recording-decisions`). Either way, see that it is recorded before your context can be compacted.
 - Land on the user's yes as CLAUDE.md says, then, unasked: archive the worker's session, remove its worktree
   (`git worktree remove`; archiving only detaches it; if git refuses, ask the user instead of forcing), then delete
   the merged branch, on origin too if it was pushed (decision `worker-branches`).
