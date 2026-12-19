@@ -5,12 +5,13 @@
 #
 # Every hosted test run on this Mac shares one testmanagerd and the bundle ID org.jauer.Docsort, so parallel runs
 # (from other worktrees or sessions) hang. This script waits for a lock in /tmp, which it frees on exit; a lock left
-# by a process that no longer exists is taken over.
+# by a process that no longer exists is taken over. After 30 minutes of waiting it gives up and names the holder.
 set -uo pipefail
 
 cd "$(dirname "$0")/.."
 
 lock=/tmp/docsort-xctest.lock
+lock_wait_limit=1800
 waited=no
 until mkdir "$lock" 2>/dev/null; do
   holder=$(cat "$lock/pid" 2>/dev/null || true)
@@ -18,6 +19,16 @@ until mkdir "$lock" 2>/dev/null; do
     echo "Taking over the test lock from process $holder, which no longer runs." >&2
     rm -rf "$lock"
     continue
+  fi
+  if ((SECONDS >= lock_wait_limit)); then
+    if [[ -n "$holder" ]]; then
+      echo "Gave up after $((lock_wait_limit / 60)) minutes: process $holder still holds the test lock $lock:" >&2
+      ps -o pid=,etime=,command= -p "$holder" >&2
+    else
+      echo "Gave up after $((lock_wait_limit / 60)) minutes: the test lock $lock records no process." \
+        "If no test run is going on, remove it." >&2
+    fi
+    exit 1
   fi
   if [[ $waited == no ]]; then
     echo "Waiting for another test run (process ${holder:-unknown}) to finish…" >&2
