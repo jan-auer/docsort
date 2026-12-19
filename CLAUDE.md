@@ -7,7 +7,7 @@ the workflow above says how to use them.
 
 ## Toolchain
 
-- Xcode 27.2, Swift 6.4, macOS 27 only. No signing team: ad-hoc "Sign to Run Locally".
+- Xcode 27.3, Swift 6.4, macOS 27 only. No signing team: ad-hoc "Sign to Run Locally".
 - `Docsort.xcodeproj` uses Xcode's JSON project format (`project.xcproj`); edit it directly when targets, settings or
   packages change, then run `xcrun xcprojformatter --update Docsort.xcodeproj`. `App/`, `AppTests/` and `UITests/` are
   synchronized folders: adding, renaming or removing files there needs no project change.
