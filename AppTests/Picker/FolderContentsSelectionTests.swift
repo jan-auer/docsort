@@ -5,7 +5,6 @@ import Testing
 @testable import Docsort
 
 @Suite("Folder contents selection")
-@MainActor
 struct FolderContentsSelectionTests {
   static let invoices = "Kommunikation/Ilmnet Internet/Rechnungen"
   static let march = "2033-03-04 Rechnung März.pdf"

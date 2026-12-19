@@ -5,7 +5,6 @@ import Testing
 
 @testable import Docsort
 
-@MainActor
 @Suite("InboxLibrary")
 struct InboxLibraryTests {
   /// A library listing `environment`'s two inboxes, Web-Downloads then Scanner, scanned once.

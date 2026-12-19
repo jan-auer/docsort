@@ -6,7 +6,6 @@ import Testing
 @testable import Docsort
 
 /// Records what the controller does to the Quick Look panel.
-@MainActor
 private final class FakeQuickLookPanel: QuickLookPanelPresenting {
   private(set) var isVisible = false
   private(set) var reloadCount = 0
@@ -17,7 +16,6 @@ private final class FakeQuickLookPanel: QuickLookPanelPresenting {
 }
 
 /// A list of files with a selection, as Folder contents and the sidebar are.
-@MainActor
 @Observable
 private final class FakeQuickLookSource: QuickLookSource {
   let urls: [URL]
@@ -36,7 +34,6 @@ private final class FakeQuickLookSource: QuickLookSource {
   }
 }
 
-@MainActor
 @Suite("Quick Look panel controller")
 struct QuickLookPanelControllerTests {
   private let names = [

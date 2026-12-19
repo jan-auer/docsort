@@ -4,7 +4,6 @@ import Testing
 
 @testable import Docsort
 
-@MainActor
 @Suite("SearchSettings")
 struct SearchSettingsTests {
   @Test("Closer folders rank first by default, and a change is stored")

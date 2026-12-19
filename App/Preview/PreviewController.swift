@@ -43,7 +43,7 @@ final class PreviewController {
   /// `pdfView`'s scroll view, whose scrolling and pinch zooming `scrollViewObservers` follow.
   @ObservationIgnored private weak var observedScrollView: NSScrollView?
   /// The observers of `observedScrollView`: its clip view's bounds changes and the start of a pinch.
-  @ObservationIgnored private var scrollViewObservers: [any NSObjectProtocol] = []
+  @ObservationIgnored private var scrollViewObservers: [NotificationCenter.ObservationToken] = []
 
   /// Enlarges the PDF by one step and leaves fit-to-width.
   func zoomIn() {
@@ -113,15 +113,20 @@ final class PreviewController {
     removeScrollViewObservers()
     observedScrollView = scrollView
     guard let scrollView else { return }
+    let center = NotificationCenter.default
     scrollViewObservers = [
-      observeOnMain(NSView.boundsDidChangeNotification, of: scrollView.contentView),
-      // A pinch magnifies the scroll view but leaves `autoScales` on, so the next layout would snap the page back to
+      // Deferred like the PDF view's notifications, so that scrolling during layout never changes observed state
+      // inside a SwiftUI view update.
+      center.addObserver(of: scrollView.contentView, for: .boundsDidChange) { [weak self] _ in
+        Task { self?.refreshState() }
+      },
+      // A pinch magnified the scroll view but left `autoScales` on, so the next layout snapped the page back to
       // fit-to-width. Leaving fit-to-width when the pinch starts keeps the scale the reader pinched to, also below
-      // fit-to-width. Delivered synchronously (no queue), before the gesture changes the scale.
-      NotificationCenter.default.addObserver(
-        forName: NSScrollView.willStartLiveMagnifyNotification, object: scrollView, queue: nil
-      ) { [weak self] _ in
-        MainActor.assumeIsolated { self?.pdfView?.autoScales = false }
+      // fit-to-width. Main-actor messages are delivered synchronously when posted, so this runs before the gesture
+      // changes the scale. On macOS 27.3 PDFView itself turns `autoScales` off when a pinch starts; this stays for
+      // earlier releases the app runs on (from 27.0), which were not checked.
+      center.addObserver(of: scrollView, for: .willStartLiveMagnify) { [weak self] _ in
+        self?.pdfView?.autoScales = false
       },
     ]
   }

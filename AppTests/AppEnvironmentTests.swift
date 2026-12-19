@@ -36,7 +36,6 @@ struct AppEnvironmentTests {
     #expect(AppLaunchMode.current() == .unitTestHost)
   }
 
-  @MainActor
   @Test(
     "The inert environment starts with no folder settings and keeps its history in the temporary directory"
   )

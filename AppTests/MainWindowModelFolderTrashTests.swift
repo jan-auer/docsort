@@ -5,7 +5,6 @@ import Testing
 @testable import Docsort
 
 /// Move Folder to Trash and Put Back on a subfolder's group row (decision `inbox-folder-menu`).
-@MainActor
 @Suite("MainWindowModel: subfolder trash and Put Back")
 struct MainWindowModelFolderTrashTests {
   private let notenPath = "Musik Margit/Noten & Bücher"

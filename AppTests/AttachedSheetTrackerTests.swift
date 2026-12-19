@@ -4,7 +4,6 @@ import Testing
 @testable import Docsort
 
 @Suite("Attached sheet tracker")
-@MainActor
 struct AttachedSheetTrackerTests {
   private func window() -> NSWindow {
     NSWindow(

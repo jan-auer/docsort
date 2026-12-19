@@ -295,14 +295,14 @@ private struct Harness {
   }
 
   mutating func nextBatch() async -> Set<URL>? {
-    await batches.next()
+    await batches.next(isolation: #isolation)
   }
 
   /// Ends the input and returns every batch still to come, including the final flush.
   mutating func remainingBatches() async -> [Set<URL>] {
     await source.finish()
     var remaining: [Set<URL>] = []
-    while let batch = await batches.next() {
+    while let batch = await batches.next(isolation: #isolation) {
       remaining.append(batch)
     }
     return remaining

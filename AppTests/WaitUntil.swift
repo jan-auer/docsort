@@ -2,7 +2,6 @@ import Testing
 
 /// Waits up to `timeout` for `condition`, which asynchronous work on the main actor (a model's action, an observation,
 /// a watcher's update) makes true, and records an issue when it does not.
-@MainActor
 func waitUntil(
   timeout: Duration = .seconds(5), _ condition: () -> Bool,
   sourceLocation: SourceLocation = #_sourceLocation

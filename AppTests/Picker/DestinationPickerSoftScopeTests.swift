@@ -7,7 +7,6 @@ import Testing
 /// Soft scope (`docs/design/ux.md`, "Destination picker"): inside a folder every search covers the whole archive, with
 /// the folder's matches first ("In <folder>") and the rest after them ("Elsewhere").
 @Suite("Destination picker soft scope")
-@MainActor
 struct DestinationPickerSoftScopeTests {
   let archive: PickerArchiveFixture
   let events = PickerEventLog()

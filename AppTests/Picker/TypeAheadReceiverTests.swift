@@ -6,10 +6,9 @@ import Testing
 /// Text typed in the main window's sidebar starts the destination filter. It reaches the filter field only once the
 /// field has focus, so it is never selected (the next key would replace it), and before any key the field gets
 /// itself, so keys keep their order; other ways in select as text fields do.
-@MainActor
 struct TypeAheadReceiverTests {
   /// A window with two text fields side by side, the first with a ``TypeAheadReceiver`` behind it.
-  @MainActor private final class Fixture {
+  private final class Fixture {
     let window: NSWindow
     let receivingField: NSTextField
     let otherField: NSTextField
