@@ -4,7 +4,6 @@ import Testing
 @testable import Docsort
 
 @Suite("Destination picker keys")
-@MainActor
 struct PickerKeyTests {
   /// A key-down event as AppKit delivers it for `characters` typed with `modifiers`.
   func keyDown(

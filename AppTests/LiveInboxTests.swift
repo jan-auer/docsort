@@ -7,7 +7,6 @@ import Testing
 /// The inbox library and main window following live changes in the inbox folders, with the real FSEvents watcher on
 /// a short quiet interval. Each test changes files only after the first updates arrived and waits for the expected
 /// state with a timeout.
-@MainActor
 @Suite("Live inbox watching")
 struct LiveInboxTests {
   let environment: TestFolderEnvironment
@@ -211,7 +210,6 @@ struct LiveInboxTests {
 }
 
 /// The external changes an `InboxLibrary` reported, collected on the main actor.
-@MainActor
 final class ReportedChanges {
   var changes: [InboxExternalChange] = []
 }

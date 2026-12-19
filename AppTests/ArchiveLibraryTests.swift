@@ -4,7 +4,6 @@ import Testing
 
 @testable import Docsort
 
-@MainActor
 @Suite("ArchiveLibrary")
 struct ArchiveLibraryTests {
   /// Creates `Hund Fritzi/Tierarzt` and `Reisen` in the archive, next to the inboxes in `_Neu`, and a symbolic link

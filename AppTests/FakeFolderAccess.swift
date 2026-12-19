@@ -116,7 +116,7 @@ struct TestFolderEnvironment {
   var scanner: URL { archive.appending(path: "_Neu/Scanner", directoryHint: .isDirectory) }
 
   /// The environment the models under test are built with.
-  @MainActor var appEnvironment: AppEnvironment {
+  var appEnvironment: AppEnvironment {
     AppEnvironment(
       defaults: defaults,
       folderResolver: FolderResolver(bookmarks: bookmarks, access: access),

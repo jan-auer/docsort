@@ -5,7 +5,6 @@ import Testing
 @testable import Docsort
 
 @Suite("Destination picker folder contents")
-@MainActor
 struct DestinationPickerContentsTests {
   static let invoices = "Kommunikation/Ilmnet Internet/Rechnungen"
 

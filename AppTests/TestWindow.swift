@@ -5,7 +5,6 @@ import Testing
 @testable import Docsort
 
 /// Main windows for tests of `MainWindowModel` and the models built on it.
-@MainActor
 enum TestWindow {
   /// A window model over `environment`: its archive (indexed) and both its inboxes (scanned once), filing with a
   /// history and Trash of the environment, and the undo manager it registers with. Waits until the window can file:

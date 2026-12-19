@@ -4,7 +4,6 @@ import Testing
 
 @testable import Docsort
 
-@MainActor
 @Suite("HistoryModel")
 struct HistoryModelTests {
   private let notenPath = "Musik Margit/Noten & Bücher"

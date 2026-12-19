@@ -4,7 +4,6 @@ import Testing
 
 @testable import Docsort
 
-@MainActor
 @Suite("MainWindowModel: renaming and trashing archive files")
 struct MainWindowModelArchiveFileTests {
   private let notenPath = "Musik Margit/Noten & Bücher"

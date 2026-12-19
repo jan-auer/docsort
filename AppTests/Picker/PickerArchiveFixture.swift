@@ -79,7 +79,6 @@ final class PickerArchiveFixture {
 }
 
 /// Collects the events a picker model emits.
-@MainActor
 final class PickerEventLog {
   private(set) var events: [PickerEvent] = []
 

@@ -5,7 +5,6 @@ import Testing
 @testable import Docsort
 
 @Suite("Destination picker model")
-@MainActor
 struct DestinationPickerModelTests {
   let archive: PickerArchiveFixture
   let events = PickerEventLog()

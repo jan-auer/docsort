@@ -4,7 +4,6 @@ import Testing
 
 @testable import Docsort
 
-@MainActor
 @Suite("MainWindowModel: Previous File, Next File and the first file at launch")
 struct MainWindowModelNavigationTests {
   let environment: TestFolderEnvironment

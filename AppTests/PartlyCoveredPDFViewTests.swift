@@ -27,7 +27,6 @@ private func makeDocument(pageSizes: [CGSize]) throws -> PDFDocument {
 private let portrait = CGSize(width: 595, height: 842)
 private let landscape = CGSize(width: 842, height: 595)
 
-@MainActor
 @Suite("PDF view under a covering pane")
 struct PartlyCoveredPDFViewTests {
   /// The view's width, as a preview column with the filing panel over its trailing part.

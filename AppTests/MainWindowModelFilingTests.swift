@@ -4,7 +4,6 @@ import Testing
 
 @testable import Docsort
 
-@MainActor
 @Suite("MainWindowModel: filing")
 struct MainWindowModelFilingTests {
   private let tierarztPath = "Hund Fritzi/Tierarzt"

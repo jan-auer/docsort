@@ -5,7 +5,6 @@ import Testing
 @testable import Docsort
 
 @Suite("Keyboard shortcut catalog")
-@MainActor
 struct ShortcutCatalogTests {
   private let catalog = ShortcutCatalog.main
 
@@ -237,7 +236,6 @@ struct ShortcutCatalogTests {
 }
 
 /// Builds the key-down events AppKit delivers for key combinations.
-@MainActor
 enum KeyEventFactory {
   static func keyDown(_ keys: KeyCombination) -> NSEvent? {
     let character = String(keys.key.character)
@@ -260,7 +258,7 @@ extension KeyCombination {
   ///
   /// AppKit stores a shifted letter either as the lowercase letter with ⇧ in the mask or as the uppercase letter
   /// alone; both become the lowercase letter with ⇧.
-  @MainActor init?(menuItem: NSMenuItem) {
+  init?(menuItem: NSMenuItem) {
     let equivalent = menuItem.keyEquivalent
     guard let character = equivalent.first, equivalent.count == 1 else { return nil }
     let mask = menuItem.keyEquivalentModifierMask

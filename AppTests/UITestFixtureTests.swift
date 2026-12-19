@@ -4,7 +4,6 @@ import Testing
 
 @testable import Docsort
 
-@MainActor
 @Suite("UITestFixture")
 struct UITestFixtureTests {
   @Test("The launch argument selects the fixture")

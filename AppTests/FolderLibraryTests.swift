@@ -4,7 +4,6 @@ import Testing
 
 @testable import Docsort
 
-@MainActor
 @Suite("FolderLibrary")
 struct FolderLibraryTests {
   @Test("First launch: nothing is configured and nothing is stored")

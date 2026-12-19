@@ -4,7 +4,6 @@ import Testing
 
 @testable import Docsort
 
-@MainActor
 @Suite("MainWindowModel: Move Back and Put Back")
 struct MainWindowModelReturnTests {
   private let notenPath = "Musik Margit/Noten & Bücher"

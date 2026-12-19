@@ -5,7 +5,6 @@ import Testing
 @testable import Docsort
 
 @Suite("Destination picker new folders")
-@MainActor
 struct DestinationPickerNewFolderTests {
   static let visit = "Reisen/2033-11 Besuch Westerholm"
 
