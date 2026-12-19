@@ -97,6 +97,7 @@ struct InboxSidebar: View {
                 .truncationMode(.middle)
                 .tag(SidebarRowID.group(group.url))
                 .accessibilityIdentifier("sidebar-group")
+                .contextMenu { groupMenu(for: group) }
             }
           }
         }
@@ -136,6 +137,14 @@ struct InboxSidebar: View {
           .disabled(!model.canTrash(file))
       }
     }
+  }
+
+  /// The context menu of a subfolder's group row (decision `inbox-folder-menu`): Open in Finder, Reveal in Finder and
+  /// Copy Path.
+  @ViewBuilder private func groupMenu(for group: InboxGroup) -> some View {
+    Button("Open in Finder") { FileActions.open(group.url) }
+    Button("Reveal in Finder") { FileActions.revealInFinder(group.url) }
+    Button("Copy Path") { FileActions.copy(FileLocation.path(of: group.url)) }
   }
 
   private func expansion(of group: InboxGroup) -> Binding<Bool> {
