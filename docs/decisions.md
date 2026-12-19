@@ -106,15 +106,17 @@ The filing panel, as the user chose it on 2026-11-08 (the studies and the reject
 
 ## commit-signing
 
-Sessions commit unsigned on their own branches (`git -c commit.gpgsign=false commit`). The hub's merge commits and
-records on master are signed when 1Password allows; if it refuses, the hub may merge unsigned rather than block.
-Reason: 1Password re-locks often and blocked sessions repeatedly (user's choice, 2026-11-08).
+Sessions commit unsigned on their own branches (`git -c commit.gpgsign=false commit`). The coordinator's merge
+commits and records on master are signed when 1Password allows; if it refuses, the coordinator may merge unsigned
+rather than block. Reason: 1Password re-locks often and blocked sessions repeatedly (user's choice, 2026-11-08;
+"the hub" reworded to the coordinator with the user's approval, 2026-12-19).
 
 ## screenshots-stay-private
 
-The hub never copies names, paths or text from the user's own screenshots into briefs, messages or docs; it describes
+No session copies names, paths or text from the user's own screenshots into briefs, messages or docs; it describes
 what a screenshot shows in generic terms. Reason: a real folder name relayed from a screenshot once leaked into code,
-tests and a commit message.
+tests and a commit message. (Widened from "the hub" to every session with the user's approval,
+2026-12-19.)
 
 ## history-save-failure
 
