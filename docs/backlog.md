@@ -48,8 +48,7 @@ For the cleanup (decision `layering`; steps in `docs/architecture.md`, "The clea
 
 - `FilingService.rename` and `trash` of archive files don't check the item's identity as `refile` does
   (`verifyFiledPlacement`).
-- `remark(filedAs:)` in `MainWindowModel+ArchiveFiles.swift` repeats the loop in `applyMarks(of:for:)`, and
-  `FilingService.rename` largely repeats `move`.
+- `remark(filedAs:)` in `MainWindowModel+ArchiveFiles.swift` repeats the loop in `applyMarks(of:for:)`.
 - Quick Look doesn't switch lists when the other list is clicked while the panel is open; it moves to the other list
   only through Quick Look in a file's menu.
 - With Folder contents focused, ⌘O, ⌥⌘R and ⌘⌫ still act on the selected inbox file (the menu sees them first);
@@ -64,11 +63,8 @@ For the cleanup (decision `layering`; steps in `docs/architecture.md`, "The clea
 - Picker: a vanished chosen `.folder` destination isn't dropped; stale focus requests can steal focus when the picker
   reappears; ⌘Return reaches the picker even when Move is disabled; typed new-folder names matching an inbox folder
   inside the archive resolve to that inbox.
-- Tests: `FilingService` undo of a move, Replace and its undo, the redo rule, picker integration
-  (`handlePickerEvent`, `moveSelectedFile` routing, `rebuild()`).
+- Tests: the redo rule, picker integration (`handlePickerEvent`, `moveSelectedFile` routing, `rebuild()`).
 - Duplicate sample-archive builders (`PickerSampleArchive` in App, `PickerArchiveFixture` in AppTests).
-- Folder contents are sorted in two places (core newest-first in `DestinationIndex.files(in:)`, app alphabetical in
-  `FolderFileListing`); sort in one place.
 - `.docsort-*.partial` leftovers from interrupted cross-volume copies aren't cleaned up.
 
 ## Deferred features
@@ -96,8 +92,7 @@ For the cleanup (decision `layering`; steps in `docs/architecture.md`, "The clea
 - Put Back takes no document ID (main window and History); `.trashed` marks carry none. Add it, like the filed fix.
 - `HistoryListing` marks an entry current when something exists at its path, without checking `document(at:)`.
 - A replaced file's row shows a Put Back that always refuses; hide or disable it.
-- Duplicated logic: `HistoryModel.returned` vs `MainWindowModel.perform(MoveBackRequest)`; standardized-path
-  comparison in four places (`HistoryModel`, `HistoryListing`, `InboxLibrary`, `FilingHistory.locationKey`).
+- Duplicated logic: `HistoryModel.returned` vs `MainWindowModel.perform(MoveBackRequest)`.
 - Old History entries whose document moved on show the confusing `.noHistoryRecord` alert.
 - After a Move Back from History, the selection can point at an entry the search hides.
 - History actions aren't undoable from the main window; History doesn't update live.
