@@ -15,6 +15,11 @@ You get a diff range (usually `master...HEAD` in the branch's worktree) and what
 3. Look, in this order, for: correctness bugs with a concrete failing scenario, behaviour nobody asked for or the
    user hasn't decided, missing tests for new behaviour, logic that duplicates existing code. Skip anything the
    formatter enforces.
+4. Check any sample data the diff adds or changes (fixtures, test names and paths, previews, mockups, examples,
+   commit messages) against decision `no-real-data-in-repo`: invented from scratch, never derived from the user's
+   files, names or screenshots. Flag as blocking anything that looks taken from a real life: a real person's or
+   business's name, a plausible real account or address, document dates outside the fictional years 2031–2039.
+   Don't look for the user's real files to compare against; judge from the diff.
 
 Answer briefly:
 

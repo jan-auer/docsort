@@ -19,7 +19,17 @@ and realizations go into code comments or brief commit bodies; only vital ones g
 "because it will loose context over time, i don't want it to do the research itself, or even work out details, but
 just coordinate." Its instructions live in the output style `.claude/output-styles/coordinator.md`, which only that
 conversation loads; everything else (sessions it starts, subagents) does the work by CLAUDE.md, "How we work". Named
-roles in CLAUDE.md were dropped as not recommended practice.
+roles in CLAUDE.md were dropped as not recommended practice. Who does what (2026-12-19): "coordinator always hands
+off. the worker should decide whether it needs further subagents or does work by itself. small stuff, it should do
+itself. coordinator never does anything except kick off stuff."
+
+## backlog
+
+`docs/backlog.md` stays: it is where the user stashes ideas that still need hashing out, for later. Items that are
+no longer relevant are removed. In the user's words (2026-12-19): "i'd say we can clear out most of the backlog but
+keeping a backlog is not a bad idea. i often have ideas that need more iteration to hash out and then i stash them for
+later. having a backlog is good. but there's plenty of stuff in there that might no longer be relevant, so those
+things i'd get rid of."
 
 ## native-swift-app
 
@@ -104,15 +114,17 @@ The filing panel, as the user chose it on 2026-11-08 (the studies and the reject
 
 ## commit-signing
 
-Sessions commit unsigned on their own branches (`git -c commit.gpgsign=false commit`). The hub's merge commits and
-records on master are signed when 1Password allows; if it refuses, the hub may merge unsigned rather than block.
-Reason: 1Password re-locks often and blocked sessions repeatedly (user's choice, 2026-11-08).
+Sessions commit unsigned on their own branches (`git -c commit.gpgsign=false commit`). The coordinator's merge
+commits and records on master are signed when 1Password allows; if it refuses, the coordinator may merge unsigned
+rather than block. Reason: 1Password re-locks often and blocked sessions repeatedly (user's choice, 2026-11-08;
+"the hub" reworded to the coordinator with the user's approval, 2026-12-19).
 
 ## screenshots-stay-private
 
-The hub never copies names, paths or text from the user's own screenshots into briefs, messages or docs; it describes
+No session copies names, paths or text from the user's own screenshots into briefs, messages or docs; it describes
 what a screenshot shows in generic terms. Reason: a real folder name relayed from a screenshot once leaked into code,
-tests and a commit message.
+tests and a commit message. (Widened from "the hub" to every session with the user's approval,
+2026-12-19.)
 
 ## history-save-failure
 

@@ -17,7 +17,7 @@ with `log show`: `/usr/bin/log stream --level info --predicate 'subsystem == "or
 
 ## UI tests
 
-Run one focused test, once, at the end (decision `targeted-ui-tests`):
+When to run them is decision `targeted-ui-tests`. The command, for one test:
 
 ```
 scripts/xctest.sh -only-testing:DocsortUITests/<Class>/<test>
@@ -60,9 +60,10 @@ scanned, archive indexed). Say which tests ran and which are written but unrun.
 ## Looking at a view: SwiftUI previews
 
 Xcode's MCP server (`xcrun mcpbridge`, registered in `.mcp.json`) is used only for `RenderPreview`, to see a
-`#Preview` as a PNG without launching the app, and for `DocumentationSearch`. Its build, run and test tools are
-switched off in `.claude/settings.json`: a build started seconds after a file change can miss it and still report
-success.
+`#Preview` as a PNG without launching the app, and for `DocumentationSearch`, plus the workspace tools below and
+read-only ones such as `XcodeRefreshCodeIssuesInFile`. Its build, run and test tools are switched off in
+`.claude/settings.json` (a build started seconds after a file change can miss it and still report success), and so
+are its device, debugger and project-editing tools.
 
 1. `XcodeOpenWorkspace` with the absolute path of this worktree's `Docsort.xcodeproj`; it returns a
    `workspaceIdentifier`. Never open another worktree's project.

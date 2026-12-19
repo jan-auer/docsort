@@ -16,11 +16,6 @@ Put `.focused(_:equals:)` on the view that is `.focusable()` itself, never on a 
 focuses the container's first focusable descendant, and with keyboard navigation on, plain buttons are focusable. Found
 in a click-to-focus bug in Folder contents (2026-11-09).
 
-## one-hosted-test-run
-
-Parallel `xcodebuild test` runs, and runs beside another running `Docsort.app`, share one `testmanagerd` and bundle ID
-and hang before any test starts. `scripts/xctest.sh` and a hook enforce one run at a time.
-
 ## search-benchmark
 
 Judge search speed only in Release with the opt-in benchmark over the generated ~25,000-folder archive

@@ -4,7 +4,7 @@ paths:
   - "App/Fixture/**"
 ---
 
-- Run one focused UI test, once, at the end: `scripts/xctest.sh -only-testing:DocsortUITests/<Class>/<test>`.
+- When to run UI tests: decision `targeted-ui-tests`. The command: `docs/testing.md`, "UI tests".
 - Send keystrokes to a window element (`mainWindow.typeKey(…)`), never to the `XCUIApplication`: on macOS 27 that
   aborts the test runner.
 - Keep `Docsort.xctestplan` free of screenshots and attachments.

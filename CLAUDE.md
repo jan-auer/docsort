@@ -4,8 +4,8 @@ A native macOS app that files documents from inbox folders into an archive. One 
 
 ## How we work
 
-- Do the task you were given yourself, on a branch. Use subagents only for wide read-only searches and for
-  independent review.
+- Work in your own worktree, on a branch; the main checkout stays on `master`. Decide yourself whether a task needs
+  subagents: small things you do yourself.
 - Settle implementation details yourself. Product behaviour, look, architecture and big trade-offs are the user's:
   ask (or, if another session briefed you, report the question back), one question at a time, with your
   recommendation.
@@ -43,5 +43,5 @@ A native macOS app that files documents from inbox folders into an archive. One 
 
 - `scripts/check.sh` runs every check; run it before reporting done.
 - Hosted tests (`xcodebuild test`) run only through `scripts/xctest.sh`, one run per Mac at a time.
-- UI tests take over keyboard and screen: run one focused test, once, at the end (decision `targeted-ui-tests`).
+- UI tests take over keyboard and screen: when to run them is decision `targeted-ui-tests`.
 - Running the app, its logs, UI tests, hung test runs, previews: `docs/testing.md`.

@@ -15,6 +15,10 @@ import PDFKit
 ///
 /// The refit posts a scale change, which asks for one more layout; that pass computes the same margins and stops at
 /// the change guard in `layout()`, so the guard must stay.
+///
+/// So the toolbar's blur over a scrolled PDF spans preview and pane (Keynote's structure), while the pane still starts
+/// below the toolbar. The user tried and rejected on screen (2026-11-09) a divider line through the toolbar and
+/// `.backgroundExtensionEffect()`, which mirrors copies of the PDF everywhere.
 final class PartlyCoveredPDFView: PDFView {
   /// The width of the trailing part covered by another pane.
   var coveredWidth: CGFloat = 0 {

@@ -8,7 +8,11 @@ behind them, under the same slug. Also retired decisions. Read an entry when rev
 - The coordinator workflow (`.claude/workflow.md`, the `coord-*` skills and agents, `landings.md`,
   `coordinator-autonomy`): replaced by `agent-process`. The old files are in git history.
 - `core-apple-frameworks`, `swiftui-focus-binding`, `one-xctest-at-a-time`: agents' findings, not the user's
-  decisions; moved to `docs/lessons.md`.
+  decisions; moved to `docs/lessons.md`. Later the same day the lesson on one test run at a time was dropped
+  (`scripts/xctest.sh` and the deny rules in `.claude/settings.json` enforce it), and this log's entries without a
+  user decision behind them (`core-apple-frameworks`, `picker-inputs-arrive-late`, `swiftui-focus-binding`) moved to
+  code comments and `docs/lessons.md`, and so did the technical part of `toolbar-glow-under-panel`; the log keeps its
+  rejections by the user.
 
 ## Retired 2026-11-10
 
@@ -43,10 +47,6 @@ On an M2, over the ~25,000-folder benchmark archive in Release: 16–60 ms per k
 - Ask the index for exactly the rows shown (`DestinationIndex.search(_:in:outside:)` for Elsewhere) instead of
   over-fetching and filtering, since highlighting a match costs far more than scoring it.
 
-## core-apple-frameworks
-
-Decided by the hub on the architect's proposal, when the folder watcher needed CoreServices.
-
 ## filing-panel-redesign
 
 Chosen by the user on 2026-11-08 from two design studies, now in git history: commit 89ca2be (destination search:
@@ -72,15 +72,6 @@ Panel look concepts:
 An earlier version of the entry said exact names always win from the archive root; that was the hub's misreading of one
 example, not the user's decision.
 
-## picker-inputs-arrive-late
-
-`MainWindowModel` hands the index, recents and ranking to the picker through an `Observations` loop, which delivers them
-on a later main-actor turn than the change that caused them. So after a move, the panel's `picker.reset()` runs before
-the move's recents arrive. The picker therefore remembers where a reset placed the highlight and places it there again
-on new inputs until the user changes the picker; otherwise it keeps the highlight by row id. Kept by id, the highlight
-stayed on the previous top recent, one row below the folder just used. Code: `placementSinceReset` and
-`reset(choosing:)` in `App/Picker/DestinationPickerModel.swift`.
-
 ## history-save-failure
 
 Considered and not planned: write-ahead, recording a pending event before the move (in `docs/backlog.md`, should a
@@ -103,23 +94,14 @@ The first sample archive had to be rewritten from scratch and its branch squashe
 On 2026-11-08 a real folder name relayed from one of the user's screenshots ended up in code, tests and a commit
 message, and had to be removed from history before the repository was published.
 
-## swiftui-focus-binding
-
-Found in the click-to-focus bug in Folder contents (2026-11-09): with the binding on the drawer, a click focused the
-header's chevron, and the list's keys never arrived.
-
-## toolbar-glow-under-panel
-
-The toolbar's blur over a scrolled PDF spans preview and filing panel because the PDF view runs under the panel
-(Keynote's structure); the panel still starts below the toolbar. AppKit draws the scroll edge effect (`NSScrollPocket`)
-only across a scroll view's width minus `contentInsets`, so the panel's share is reserved through PDFView's page margins
-(`PartlyCoveredPDFView`), not content insets or safe-area insets. The system separator still stops at the panel; the
-panel draws its own one-pixel line. Rejected on screen by the user (2026-11-09): a divider line through the toolbar, and
-`.backgroundExtensionEffect()` (mirrored copies of the PDF everywhere). Content insets and safe-area insets were tried
-first: AppKit's scroll edge effect stops at the content inset, so the blur ended at the panel.
-
 ## no-glass-in-panel-content
 
 A glass search field was built as a spike and tried on screen; the user found the plain field cleaner (2026-11-09), and
 the spike was not landed. It survives as 7cb1de8 on `claude/inspector-glass-6c32d3`. A full-height glass inspector,
 where glass would fit, is parked on `claude/inspector-glass-6c32d3`.
+
+## toolbar-glow-under-panel
+
+The toolbar's blur over a scrolled PDF spans preview and filing panel; how that works is in `PartlyCoveredPDFView`.
+Rejected on screen by the user (2026-11-09): a divider line through the toolbar, and `.backgroundExtensionEffect()`
+(mirrored copies of the PDF everywhere).
