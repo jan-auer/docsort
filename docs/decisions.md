@@ -32,11 +32,11 @@ merge on github."
 
 ## recording-decisions
 
-A decision the user makes in a worker's session is recorded by that worker on its branch, in the user's words, and
-lands with the work. One made in the coordinator conversation goes to the worker it belongs to. If no worker fits,
-the coordinator may, as an exception, commit it to master itself or have a subagent do it. In the user's words
-(2026-12-20): "i guess edge case we can commit to master from coordinator too, as exception. or spawn a subagent for
-that little bit. more important that my decision makes it in"
+A decision the user makes in a worker's session is recorded by that worker on its branch and lands with the work. One
+made in the coordinator conversation goes to the worker it belongs to, which records it. If no worker fits, the
+coordinator may, as an exception to `agent-process`, commit it to master itself or have a subagent do it. In the user's
+words (2026-12-20): "i guess edge case we can commit to master from coordinator too, as exception. or spawn a subagent
+for that little bit. more important that my decision makes it in"
 
 ## backlog
 
