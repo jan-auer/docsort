@@ -23,6 +23,14 @@ roles in CLAUDE.md were dropped as not recommended practice. Who does what (2026
 off. the worker should decide whether it needs further subagents or does work by itself. small stuff, it should do
 itself. coordinator never does anything except kick off stuff."
 
+## backlog
+
+`docs/backlog.md` stays: it is where the user stashes ideas that still need hashing out, for later. Items that are
+no longer relevant are removed. In the user's words (2026-12-19): "i'd say we can clear out most of the backlog but
+keeping a backlog is not a bad idea. i often have ideas that need more iteration to hash out and then i stash them for
+later. having a backlog is good. but there's plenty of stuff in there that might no longer be relevant, so those
+things i'd get rid of."
+
 ## native-swift-app
 
 docsort-ui is a native macOS app in Swift/SwiftUI (AppKit where SwiftUI falls short), macOS-only. Reason: only a

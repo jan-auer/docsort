@@ -1,6 +1,7 @@
 # Backlog
 
-Non-blocking findings and deferred work, collected by the hub. Newest group first.
+Ideas the user has stashed for later because they still need hashing out (decision `backlog`), and deferred work
+and known gaps from earlier reviews. Remove an item once it is built or no longer relevant. Newest group first.
 
 ## From the Google Drive investigation (2026-11-10)
 
