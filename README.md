@@ -90,8 +90,8 @@ build.
 
 ### Tests
 
-The check commands (formatting, the package's unit tests, the app's unit tests and the UI tests) are listed in
-`CLAUDE.md`, under "Check Commands".
+`scripts/check.sh` runs every check (formatting, the package's unit tests, the build and the app's unit tests).
+UI tests and other test details: [docs/testing.md](docs/testing.md).
 
 ## License
 

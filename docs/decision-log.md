@@ -1,8 +1,14 @@
 # Decision log
 
 How the choices in `docs/decisions.md` were reached: benchmarks, rejected alternatives, verifications and the incidents
-behind them, under the same slug. Also lessons tied to one file, whose gist its code comments carry, and retired
-decisions. Read an entry when revisiting its area; `decisions.md` holds the rules.
+behind them, under the same slug. Also retired decisions. Read an entry when revisiting its area; `decisions.md` holds the rules.
+
+## Retired 2026-12-19
+
+- The coordinator workflow (`.claude/workflow.md`, the `coord-*` skills and agents, `landings.md`,
+  `coordinator-autonomy`): replaced by `agent-process`. The old files are in git history.
+- `core-apple-frameworks`, `swiftui-focus-binding`, `one-xctest-at-a-time`: agents' findings, not the user's
+  decisions; moved to `docs/lessons.md`.
 
 ## Retired 2026-11-10
 

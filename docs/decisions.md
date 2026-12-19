@@ -1,8 +1,25 @@
 # Decisions
 
-What every session must follow or know now: conventions, constraints, process and product rules, one `## <slug>`
-each, as the rule and a short reason. How a choice was reached (benchmarks, rejected alternatives, verifications,
-incidents) is in `docs/decision-log.md` under the same slug; read it when revisiting that area.
+The user's decisions: what they said or approved, one `## <slug>` each, as the rule and a short reason, dated, in
+their words where possible. Every session follows them. Only the user's decisions go here; agents' findings go in
+`docs/lessons.md`, code comments or commit bodies. How a choice was reached (benchmarks, rejected alternatives,
+incidents) is in `docs/decision-log.md` under the same slug.
+
+## agent-process
+
+How agents work in this project (2026-12-19, replacing the coordinator workflow of November). In the user's words:
+"one managing session (the hub) that i can keep talking to, that surfaces everything that i need to know, that decides
+by itself when to split work up and how to coordinate, and that makes sure that everything is checked and reviewed
+(most important items by me). everything else is ceremony that we probably don't need, unless it helps ensure quality
+/ safety." And: "it's important that what I say sticks vs what the agents hallucinate is transient." Agents' choices
+and realizations go into code comments or brief commit bodies; only vital ones get a place of their own
+(`docs/lessons.md`). Landing a checked branch should take about 30 seconds, not minutes. Rules that must always hold
+(one test run at a time, formatting, no screen capture) are enforced by scripts and hooks rather than instructions.
+`landings.md` was dropped; merge commits carry what landed. The long-running conversation only coordinates:
+"because it will loose context over time, i don't want it to do the research itself, or even work out details, but
+just coordinate." Its instructions live in the output style `.claude/output-styles/coordinator.md`, which only that
+conversation loads; everything else (sessions it starts, subagents) does the work by CLAUDE.md, "How we work". Named
+roles in CLAUDE.md were dropped as not recommended practice.
 
 ## native-swift-app
 
@@ -26,11 +43,8 @@ best-liked feature, and a mature library does it better than our own matcher wou
 
 ## search-performance
 
-Destination search must stay fast on large archives. Measure in Release with the opt-in benchmark over the generated
-~25,000-folder archive (`LargeArchiveCorpus.swift`):
-`DOCSORT_SEARCH_BENCHMARK=1 swift test -c release -Xswiftc -enable-testing --filter DestinationSearchBenchmark`.
-Debug runs FuzzyMatch unoptimised, 40–80× slower, so never judge speed there. Search stays synchronous on the main
-actor; async search was declined for now (user's choice, 2026-11-10). Numbers and lessons: in the log.
+Destination search must stay fast on large archives (how to measure: `docs/lessons.md`). Search stays synchronous on
+the main actor; async search was declined for now (user's choice, 2026-11-10).
 
 ## inbox-and-history-behaviour
 
@@ -61,12 +75,6 @@ UI-free services in their own files so they can move into the core. Reason: the 
 the UI layer and asked for clean separation, but wanted a usable app first. Its status and steps:
 `docs/architecture.md`, "The cleanup, in order".
 
-## core-apple-frameworks
-
-The core package may import non-UI Apple frameworks (CoreServices for FSEvents now; PDFKit text extraction, Vision
-and Spotlight metadata for suggestions later), but never SwiftUI or AppKit. Reason: the app is macOS-only
-(`native-swift-app`), and these are what the core's services need.
-
 ## test-intent
 
 Tests assert intentional behaviour and edge cases whose breakage would be a real bug, never implementation details
@@ -77,14 +85,9 @@ alert texts are free text: tests assert the facts (destination, name, Undo offer
 unclear whether a behaviour is intentional, ask the user. Reason: the user wants tests that guard behaviour without
 test-code bloat (2026-11-10).
 
-## one-xctest-at-a-time
-
-Only one `xcodebuild test` runs on the machine at a time, across all sessions (procedure: CLAUDE.md, "Hosted tests").
-Reason: parallel runs, and runs beside another Docsort.app, share one testmanagerd and bundle ID and hang.
-
 ## targeted-ui-tests
 
-UI tests run only as a single focused test that validates a fix a unit test has already confirmed (command: CLAUDE.md),
+UI tests run only as a single focused test that validates a fix a unit test has already confirmed (command: `docs/testing.md`),
 once, as the last step after the other checks pass, not while iterating. Reason: the user found UI-test runs wasteful
 and slow (2026-11-08, 2026-11-10).
 
@@ -98,11 +101,6 @@ The filing panel, as the user chose it on 2026-11-08 (the studies and the reject
 - Structure: an edge-to-edge folder list, a resizable folder-contents area, the full destination path shown once
   (the destination line), the New Folder button with the folder list, not at the bottom.
 - The panel is a main-content pane, not an `.inspector`.
-
-## coordinator-autonomy
-
-Coordinators settle implementation details themselves and list every choice under Divergence (`.claude/workflow.md`).
-Reason: the user's choice (2026-11-10).
 
 ## commit-signing
 
@@ -151,7 +149,7 @@ Nothing may capture the screen or audio: no computer use, no `screencapture`, no
 UI tests. Each makes macOS ask the user for Screen & System Audio Recording, which the user does not want to grant.
 Visual checks use Xcode's `RenderPreview`; when only a look at the running app will do, ask the user. No third-party
 automation tools (Peekaboo, MobileBuildMCP); built-in tools (`xcodebuild`, `swift test`, XCUITest, `log`) do the
-work. Reason: user's choice after a tooling survey in the first session. How the Xcode MCP server is used: CLAUDE.md.
+work. Reason: user's choice after a tooling survey in the first session. How the Xcode MCP server is used: `docs/testing.md`.
 
 ## no-real-data-in-repo
 
@@ -174,14 +172,6 @@ The destination search ranks closer folders first by default: at comparable matc
 below the current scope wins, even over a deeper folder whose name matches exactly (the user types a common prefix,
 not scattered letters). The archive root is a scope like any other. It is a setting, so the user can switch to
 "exact name first" later. Reason: user's choice in the core review.
-
-## swiftui-focus-binding
-
-Put `.focused(_:equals:)` on the view that is `.focusable()` itself, never on a container around it: SwiftUI then
-focuses the container's first focusable descendant, and with keyboard navigation on (System Settings › Keyboard, the
-user's setting) plain buttons are focusable. Hosted unit tests can't check SwiftUI focus: the test host app is never
-active, so focus writes and key events in its windows do nothing (even in a window that reports itself key); a focus
-bug needs one targeted UI test (`targeted-ui-tests`). Reason: a click-to-focus bug (see the log).
 
 ## no-glass-in-panel-content
 

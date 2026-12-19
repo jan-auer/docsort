@@ -1,5 +1,5 @@
 /// Non-UI logic for docsort-ui. Foundation and other non-UI Apple frameworks (CoreServices for FSEvents); never
-/// SwiftUI or AppKit (decision `core-apple-frameworks`).
+/// SwiftUI or AppKit (`core-apple-frameworks` in `docs/lessons.md`).
 ///
 /// - `Settings`: inbox folders and the archive root as security-scoped bookmarks (`FolderSettings`), resolved at
 ///   launch into a `FolderAccessSession` that reports each folder as available, stale, missing or unreachable.
