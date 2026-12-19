@@ -124,6 +124,16 @@ operations and at quit (with "Quit Anyway / Cancel" if it still fails). An unrea
 overwritten: moving and trashing are disabled until the user starts a new history (the old file is renamed aside).
 Reason: the user considers this an edge case and chose the simple option.
 
+## inbox-folder-menu
+
+A subfolder's group row in the inbox sidebar has a context menu: Open in Finder, Reveal in Finder, Copy Path and
+Move Folder to Trash (Put Back once trashed). Trashing a folder behaves like trashing a file: no confirmation, even
+with unfiled files inside, because it is undoable (⌘Z, History, Put Back); the whole folder goes as it is on disk;
+the group row stays in place, marked trashed, its unfiled files struck through, its filed rows still checked off;
+History records one entry for the folder; the selection moves to the first unhandled file after the folder when it
+was inside the folder or on its row, and stays put otherwise. Folders are trashed only on request, never because
+they became empty. Inbox section headers get no menu. Reason: user's choice (2026-12-19), mirroring single files.
+
 ## app-sandbox
 
 The app keeps the App Sandbox on. It has read-write access to user-selected files and stores a security-scoped

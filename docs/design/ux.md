@@ -241,7 +241,7 @@ The panel checks the target path while you type the name:
 ### Undo
 
 - ⌘Z / ⇧⌘Z undo and redo the session's actions in order: move (with its rename), rename of a filed file, new folder,
-  move to Trash, replace, and Rename… or Move to Trash of an archive file in Folder contents. Each undo is named in the
+  move to Trash (of a file or an inbox subfolder), replace, and Rename… or Move to Trash of an archive file in Folder contents. Each undo is named in the
   Edit menu ("Undo Move of 'Rechnung_NA-33…'"). It uses the window's `UndoManager`, so it behaves like Finder's. Undo
   lasts for the session.
 - For any filed file, **Move Back** (File › Move Back to Inbox, ⌥⌘Z, also in the row's context menu and in History)
@@ -262,6 +262,22 @@ The panel checks the target path while you type the name:
   look. While it is open, ↑ / ↓ move through the sidebar's files and the panel follows; Space or Esc closes it. Space
   never starts a search. Folder contents shares the same panel (see "Folder contents"). Space is the only key
   that opens it: Finder's ⌘Y is History here, and ⌃Space switches the input source.
+
+### Inbox subfolders
+
+Right-clicking a subfolder's group row in the sidebar offers **Open in Finder**, **Reveal in Finder**, **Copy Path**
+and **Move Folder to Trash** (decision `inbox-folder-menu`). Inbox section headers have no menu.
+
+- **Move Folder to Trash** trashes the folder as it is on disk, hidden leftovers included, at once and without
+  confirmation, even with unfiled files inside: it is undoable. Files already filed are in the archive and are not
+  affected.
+- The group row stays where it is, marked trashed, and keeps its expanded or collapsed state. Its unfiled files are
+  struck through like trashed files; its filed rows stay checked off.
+- If the selection was inside the folder or on its row, it moves to the first unhandled file after the folder and
+  focus returns to the sidebar; otherwise it stays put.
+- **Put Back** replaces Move Folder to Trash on a trashed folder and restores it with what was trashed; ⌘Z and History
+  do the same. History shows the trash as one entry for the folder.
+- A folder emptied by filing or trashing its files stays on disk; folders are trashed only on request.
 
 ## Files handled this session
 
