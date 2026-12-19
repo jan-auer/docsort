@@ -266,7 +266,8 @@ The panel checks the target path while you type the name:
 ### Inbox subfolders
 
 Right-clicking a subfolder's group row in the sidebar offers **Open in Finder**, **Reveal in Finder**, **Copy Path**
-and **Move Folder to Trash** (decision `inbox-folder-menu`). Inbox section headers have no menu.
+and **Move Folder to Trash** (decision `inbox-folder-menu`). Inbox section headers have no menu. A file row's menu
+offers **Copy Path** too: the file's inbox path while unhandled, its archive path once filed.
 
 - **Move Folder to Trash** trashes the folder as it is on disk, hidden leftovers included, at once and without
   confirmation, even with unfiled files inside: it is undoable. Files already filed are in the archive and are not
@@ -277,6 +278,11 @@ and **Move Folder to Trash** (decision `inbox-folder-menu`). Inbox section heade
   focus returns to the sidebar; otherwise it stays put.
 - **Put Back** replaces Move Folder to Trash on a trashed folder and restores it with what was trashed; ⌘Z and History
   do the same. History shows the trash as one entry for the folder.
+- A file trashed with its folder shows Put Back too; it puts the whole folder back.
+- Once the folder is back on disk by other means (Put Back in Finder, recreated by a download, or by Move Back of a
+  file filed from it, which recreates it with just that file), its row is no longer marked trashed and offers Move
+  Folder to Trash again; files still struck through stay in the trashed folder.
+- A group kept only for its filed rows after its folder was removed outside docsort has no menu.
 - A folder emptied by filing or trashing its files stays on disk; folders are trashed only on request.
 
 ## Files handled this session

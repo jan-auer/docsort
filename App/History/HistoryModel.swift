@@ -338,6 +338,7 @@ final class HistoryModel {
         returned(
           rowID,
           mark: mainWindow.mark(afterPutBackTo: returnedURL, documentID: outcome.documentID))
+        returnedFolder(trashedBy: entry.id)
         // The file is back in a folder Folder contents may show; the panel reset doesn't list it again.
         mainWindow.picker.reloadContents(selecting: nil)
         await refresh()
@@ -362,6 +363,16 @@ final class HistoryModel {
     guard let rowID else { return }
     inboxes.setMark(rowID, mark)
     if mainWindow.selectedFile?.id == rowID { mainWindow.resetPanel() }
+  }
+
+  /// After the event `eventID` was undone: if it moved an inbox subfolder to the Trash in this session, unmarks its
+  /// group row and the files trashed with it, as Put Back in the main window does.
+  private func returnedFolder(trashedBy eventID: FilingEvent.ID) {
+    guard let groupURL = inboxes.groupURL(ofFolderTrashedBy: eventID) else { return }
+    let returnedIDs = inboxes.unmarkTrashedFolder(groupURL)
+    if let selected = mainWindow.selectedFile?.id, returnedIDs.contains(selected) {
+      mainWindow.resetPanel()
+    }
   }
 
   /// The main window's row of `entry`'s file. A file in the archive is found by its filing history document, the way

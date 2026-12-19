@@ -15,9 +15,10 @@ extension InboxChange {
   /// The changes made outside docsort between `old` and `new`, two listings of the same inbox.
   ///
   /// Each old item matches at most one new item and the other way round, over the flattened items of both listings:
-  /// 1. Items of docsort's own changes are left out first: old items at a path in `own.removals`, new items at a
-  ///    path in `own.arrivals`. A file docsort moved out, put back, or renamed in place is not reported, while an
-  ///    unrelated file appearing at a path docsort just vacated is still an arrival.
+  /// 1. Items of docsort's own changes are left out first: old items at or below a path in `own.removals`, new items
+  ///    at or below a path in `own.arrivals`. A file docsort moved out, put back, or renamed in place is not reported,
+  ///    nor are the items of a folder it trashed or put back, while an unrelated file appearing at a path docsort just
+  ///    vacated is still an arrival.
   /// 2. Items with the same ``InboxItem/identity`` match; they are a change when any field differs.
   /// 3. Of the rest, items at the same path match (a safe-save, or a scanner finishing a file, gives the item at a
   ///    path a new identity) and are a change.
@@ -32,8 +33,8 @@ extension InboxChange {
   static func changes(
     from old: InboxListing, to new: InboxListing, excluding own: OwnChanges
   ) -> [InboxChange] {
-    let oldItems = old.items.filter { !own.removals.contains(OwnChanges.path(of: $0.url)) }
-    let newItems = new.items.filter { !own.arrivals.contains(OwnChanges.path(of: $0.url)) }
+    let oldItems = old.items.filter { !own.removed(OwnChanges.path(of: $0.url)) }
+    let newItems = new.items.filter { !own.arrived(OwnChanges.path(of: $0.url)) }
     var matching = ItemMatching(oldItems: oldItems, newItems: newItems)
     matching.matchByIdentity()
     matching.matchByPath()

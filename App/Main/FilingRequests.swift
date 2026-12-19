@@ -77,6 +77,14 @@ nonisolated struct PutBackRequest: Hashable, Sendable {
   let originalName: String
 }
 
+/// A move to the Trash of an inbox subfolder (its group row's Move Folder to Trash), with everything in it.
+nonisolated struct FolderTrashRequest: Hashable, Sendable {
+  /// The subfolder's location, which identifies its group row.
+  let groupURL: URL
+  /// The subfolder's name, for the Undo menu item and messages.
+  let name: String
+}
+
 /// A name conflict waiting for the user's choice between Keep Both, Replace and Cancel.
 nonisolated struct FilingConflict: Identifiable, Sendable {
   /// Distinguishes this conflict from the previous one.

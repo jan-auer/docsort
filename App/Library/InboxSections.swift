@@ -44,6 +44,19 @@ nonisolated struct InboxRow: Hashable, Sendable, Identifiable {
   var isUnhandled: Bool { mark == nil }
 }
 
+/// An inbox subfolder moved to the Trash in this session (Move Folder to Trash on its group row).
+nonisolated struct TrashedFolder: Hashable, Sendable {
+  /// The filing-history event that moved it to the Trash.
+  let eventID: FilingEvent.ID
+  /// Where the folder lies in the Trash.
+  let trashedURL: URL
+  /// When it was moved to the Trash.
+  let date: Date
+  /// The rows marked trashed with it: the files below it that were unhandled then, in display order. Rows filed
+  /// before keep their filed marks.
+  let rowIDs: [InboxItemID]
+}
+
 /// A subfolder of an inbox with the file rows below it, shown as a disclosure row.
 nonisolated struct InboxGroup: Hashable, Sendable, Identifiable {
   /// The subfolder's location, which identifies the group.
@@ -54,6 +67,8 @@ nonisolated struct InboxGroup: Hashable, Sendable, Identifiable {
   let date: Date
   /// The files below the subfolder, in display order.
   var rows: [InboxRow]
+  /// The subfolder's trip to the Trash in this session; `nil` while it is in its inbox.
+  var trashedFolder: TrashedFolder? = nil
 
   var id: URL { url }
 }

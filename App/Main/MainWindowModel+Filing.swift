@@ -363,9 +363,14 @@ extension MainWindowModel {
     returnToInbox(file)
   }
 
-  /// Returns `file` to its inbox: moves a filed file back under its inbox name, puts a trashed file back.
+  /// Returns `file` to its inbox: moves a filed file back under its inbox name, puts a trashed file back (with the
+  /// whole subfolder it was trashed with, if it was).
   func returnToInbox(_ file: SelectedFile) {
     guard canReturnToInbox(file) else { return }
+    if let groupURL = inboxes.groupURL(ofFolderTrashedWith: file.id) {
+      putBackFolder(ofGroupAt: groupURL)
+      return
+    }
     switch file.mark {
     case .filed(_, _, _, let documentID):
       let request = MoveBackRequest(
