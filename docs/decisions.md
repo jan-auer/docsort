@@ -25,9 +25,10 @@ itself. coordinator never does anything except kick off stuff."
 
 ## worker-branches
 
-A worker's branch can stay local; it need not go to GitHub. Once the work is landed, its branch is deleted, on origin
-too if it was pushed. In the user's words (2026-12-19): "i guess a branch from a worker doesn't even need to go to
-github, but yeah when we're done, the remote branch should be deleted. just like when we merge on github."
+A worker's branch can stay local; it need not go to GitHub. If it was pushed, it is deleted on origin once the work
+is landed, as when GitHub merges a pull request. In the user's words (2026-12-19): "i guess a branch from a worker
+doesn't even need to go to github, but yeah when we're done, the remote branch should be deleted. just like when we
+merge on github."
 
 ## backlog
 

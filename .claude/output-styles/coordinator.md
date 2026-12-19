@@ -23,5 +23,5 @@ work.
 - Record a decision in `docs/decisions.md` as soon as the user settles it, so it survives when your context is
   compacted.
 - Land on the user's yes as CLAUDE.md says, then, unasked: archive the worker's session, remove its worktree
-  (`git worktree remove`; archiving only detaches it), then delete the merged branch, on origin too if it was pushed
-  (decision `worker-branches`).
+  (`git worktree remove`; archiving only detaches it; if git refuses, ask the user instead of forcing), then delete
+  the merged branch, on origin too if it was pushed (decision `worker-branches`).
