@@ -2,7 +2,8 @@
 
 Realizations by agents that later work depends on, a few lines each. These are not the user's decisions
 (`docs/decisions.md`): correct or delete an entry when it turns out wrong. Most findings belong in a code comment or a
-commit body instead; add one here only when it spans files or would be costly to rediscover.
+commit body instead; add one here only when it spans files or would be costly to rediscover. Review findings are
+not recorded here or anywhere else (decision `review-findings`).
 
 ## core-apple-frameworks
 

@@ -38,6 +38,16 @@ coordinator may, as an exception to `agent-process`, commit it to master itself 
 words (2026-12-20): "i guess edge case we can commit to master from coordinator too, as exception. or spawn a subagent
 for that little bit. more important that my decision makes it in"
 
+## review-findings
+
+Non-blocking review findings a worker reports reach the user; the coordinator passes them on. Workers need not list
+every finding, and unreported ones are dropped. A finding goes into `docs/backlog.md` only when the user calls it out;
+the rest is dropped with the session, and none goes into `docs/decisions.md`. In the user's words (2026-12-20): "i'd say
+all non-blocking findings should be surfaced to me. only when i call something out it should go into the backlog, rest
+should be discarded with the session". And: "i don't think we need to tell them. either they have findings they wanna
+communicate, then they'll do. if not, they will not surface, so we'll ignore them, fine with me too. as long as they
+aren't writing them to decisions"
+
 ## backlog
 
 `docs/backlog.md` stays: it is where the user stashes ideas that still need hashing out, for later. Items that are
