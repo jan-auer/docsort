@@ -30,6 +30,14 @@ is landed, as when GitHub merges a pull request. In the user's words (2026-12-19
 doesn't even need to go to github, but yeah when we're done, the remote branch should be deleted. just like when we
 merge on github."
 
+## recording-decisions
+
+A decision the user makes in a worker's session is recorded by that worker on its branch, in the user's words, and
+lands with the work. One made in the coordinator conversation goes to the worker it belongs to. If no worker fits,
+the coordinator may, as an exception, commit it to master itself or have a subagent do it. In the user's words
+(2026-12-20): "i guess edge case we can commit to master from coordinator too, as exception. or spawn a subagent for
+that little bit. more important that my decision makes it in"
+
 ## backlog
 
 `docs/backlog.md` stays: it is where the user stashes ideas that still need hashing out, for later. Items that are
