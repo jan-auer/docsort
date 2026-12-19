@@ -10,8 +10,9 @@ behind them, under the same slug. Also retired decisions. Read an entry when rev
 - `core-apple-frameworks`, `swiftui-focus-binding`, `one-xctest-at-a-time`: agents' findings, not the user's
   decisions; moved to `docs/lessons.md`. Later the same day the lesson on one test run at a time was dropped
   (`scripts/xctest.sh` and the deny rules in `.claude/settings.json` enforce it), and this log's entries without a
-  user decision behind them (`core-apple-frameworks`, `picker-inputs-arrive-late`, `swiftui-focus-binding`,
-  `toolbar-glow-under-panel`) moved to code comments and `docs/lessons.md`, so the log is history only.
+  user decision behind them (`core-apple-frameworks`, `picker-inputs-arrive-late`, `swiftui-focus-binding`) moved to
+  code comments and `docs/lessons.md`, and so did the technical part of `toolbar-glow-under-panel`; the log keeps its
+  rejections by the user.
 
 ## Retired 2026-11-10
 
@@ -98,3 +99,9 @@ message, and had to be removed from history before the repository was published.
 A glass search field was built as a spike and tried on screen; the user found the plain field cleaner (2026-11-09), and
 the spike was not landed. It survives as 7cb1de8 on `claude/inspector-glass-6c32d3`. A full-height glass inspector,
 where glass would fit, is parked on `claude/inspector-glass-6c32d3`.
+
+## toolbar-glow-under-panel
+
+The toolbar's blur over a scrolled PDF spans preview and filing panel; how that works is in `PartlyCoveredPDFView`.
+Rejected on screen by the user (2026-11-09): a divider line through the toolbar, and `.backgroundExtensionEffect()`
+(mirrored copies of the PDF everywhere).

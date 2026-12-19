@@ -5,7 +5,7 @@ A native macOS app that files documents from inbox folders into an archive. One 
 ## How we work
 
 - Work in your own worktree, on a branch; the main checkout stays on `master`. Decide yourself whether a task needs
-  subagents: small things you do yourself. A fresh subagent always does the independent review.
+  subagents: small things you do yourself.
 - Settle implementation details yourself. Product behaviour, look, architecture and big trade-offs are the user's:
   ask (or, if another session briefed you, report the question back), one question at a time, with your
   recommendation.
