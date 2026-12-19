@@ -40,10 +40,13 @@ for that little bit. more important that my decision makes it in"
 
 ## review-findings
 
-Every non-blocking review finding reaches the user: the worker lists each one in its report, fixed or not, and the
-coordinator passes them on. A finding goes into `docs/backlog.md` only when the user calls it out; the rest is dropped
-with the session. In the user's words (2026-12-20): "i'd say all non-blocking findings should be surfaced to me. only
-when i call something out it should go into the backlog, rest should be discarded with the session"
+Non-blocking review findings a worker reports reach the user; the coordinator passes them on. Workers need not list
+every finding, and unreported ones are dropped. A finding goes into `docs/backlog.md` only when the user calls it out;
+the rest is dropped with the session, and none goes into `docs/decisions.md`. In the user's words (2026-12-20): "i'd say
+all non-blocking findings should be surfaced to me. only when i call something out it should go into the backlog, rest
+should be discarded with the session". And: "i don't think we need to tell them. either they have findings they wanna
+communicate, then they'll do. if not, they will not surface, so we'll ignore them, fine with me too. as long as they
+aren't writing them to decisions"
 
 ## backlog
 
