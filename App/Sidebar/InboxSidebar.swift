@@ -162,16 +162,17 @@ struct InboxSidebar: View {
   }
 
   /// The context menu of a subfolder's group row (decision `inbox-folder-menu`): Open in Finder, Reveal in Finder,
-  /// Copy Path and Move Folder to Trash; Put Back alone once the folder is in the Trash.
+  /// Copy Path and Move Folder to Trash; Put Back alone once the folder is in the Trash; none for a folder that is
+  /// gone.
   @ViewBuilder private func groupMenu(for group: InboxGroup) -> some View {
-    if group.trashedFolder == nil {
+    if model.isFolderInInbox(group) {
       Button("Open in Finder") { FileActions.open(group.url) }
       Button("Reveal in Finder") { FileActions.revealInFinder(group.url) }
       Button("Copy Path") { FileActions.copy(FileLocation.path(of: group.url)) }
       Divider()
       Button("Move Folder to Trash") { model.trash(group) }
         .disabled(!model.canTrash(group))
-    } else {
+    } else if group.trashedFolder != nil {
       Button("Put Back") { model.putBack(group) }
         .disabled(!model.canPutBack(group))
     }

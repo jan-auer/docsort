@@ -175,7 +175,8 @@ struct MainWindowModelFolderTrashTests {
     // hosted tests run no events, so the undo manager would group two actions as one.
     let trashed = try await model.filing.trash(group.url)
     model.inboxes.markFolderTrashed(
-      group.url, trashedURL: trashed.record.trashedURL, date: trashed.event.date)
+      group.url, eventID: trashed.event.id, trashedURL: trashed.record.trashedURL,
+      date: trashed.event.date)
     let trashedGroup = try #require(model.inboxes.group(at: inbox.folder))
     #expect(model.canPutBack(trashedGroup))
 
@@ -195,6 +196,35 @@ struct MainWindowModelFolderTrashTests {
     #expect(FileManager.default.fileExists(atPath: inbox.fee.path(percentEncoded: false)))
     #expect(model.inboxes.row(for: feeRow.id)?.mark == nil)
     #expect(model.alert == nil)
+  }
+
+  @Test(
+    "A trashed folder back in its inbox from outside docsort is no longer marked trashed and can be trashed again"
+  )
+  func folderPutBackOutsideDocsort() async throws {
+    let inbox = try Inbox()
+    defer { inbox.environment.remove() }
+    let (model, _) = try await TestWindow.open(on: inbox.environment)
+    let feeRow = try #require(model.inboxes.row(listing: inbox.fee))
+    let group = try #require(model.inboxes.group(at: inbox.folder))
+    model.trash(group)
+    try await waitUntil { model.inboxes.group(at: inbox.folder)?.trashedFolder != nil }
+    let trashedFolder = try #require(model.inboxes.group(at: inbox.folder)?.trashedFolder)
+
+    // A listing without the folder first: the watcher sends nothing when the inbox looks as before, as it would if the
+    // folder came back within one quiet interval.
+    model.inboxes.refresh()
+    await model.inboxes.waitForScan()
+
+    // As Put Back in Finder does.
+    try FileManager.default.moveItem(at: trashedFolder.trashedURL, to: inbox.folder)
+
+    try await waitUntil(timeout: .seconds(10)) {
+      model.inboxes.group(at: inbox.folder)?.trashedFolder == nil
+        && model.inboxes.row(for: feeRow.id)?.mark == nil
+    }
+    let returnedGroup = try #require(model.inboxes.group(at: inbox.folder))
+    #expect(model.canTrash(returnedGroup))
   }
 }
 

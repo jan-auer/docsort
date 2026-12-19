@@ -16,7 +16,8 @@ import Observation
 /// disk keeps its row, in its old place, across rescans (decision `inbox-and-history-behaviour`: the list never
 /// shuffles). Removing the mark (for undo, Move Back and Put Back) keeps the row until the next scan finds the file
 /// back on disk. A subfolder moved to the Trash (`markFolderTrashed`) marks its group and its unhandled files the same
-/// way (decision `inbox-folder-menu`), until `unmarkTrashedFolder`.
+/// way (decision `inbox-folder-menu`), until `unmarkTrashedFolder`, or until an update finds the folder back on disk
+/// (put back in Finder, or recreated), as a single file brought back from outside is unhandled again.
 ///
 /// Like the other libraries it uses only Foundation, Observation and DocsortCore.
 @Observable
@@ -156,6 +157,9 @@ final class InboxLibrary {
     keptRows = keptRows.filter {
       $0.value.sectionID != id || $0.value.mark != nil || pinnedRows.contains($0.key)
     }
+    // A trashed folder that is back on disk is in its inbox again. The disk decides, not the listing: an update scanned
+    // just before the folder went to the Trash may still list it.
+    trashedFolders = trashedFolders.filter { !Self.folderExists(at: $0.value.groupURL) }
     rebuildSections()
     if inboxesAwaitingFirstUpdate.remove(id) != nil, inboxesAwaitingFirstUpdate.isEmpty {
       resumeFirstUpdateWaiters()
@@ -265,9 +269,12 @@ final class InboxLibrary {
 
   // MARK: Trashed folders
 
-  /// Marks the subfolder group at `groupURL` as moved to the Trash at `date`, where it lies at `trashedURL`, and its
-  /// unhandled files as trashed with it, each at its place inside the trashed folder. Filed rows keep their marks.
-  func markFolderTrashed(_ groupURL: URL, trashedURL: URL, date: Date) {
+  /// Marks the subfolder group at `groupURL` as moved to the Trash by the history event `eventID` at `date`, where it
+  /// lies at `trashedURL`, and its unhandled files as trashed with it, each at its place inside the trashed folder.
+  /// Filed rows keep their marks.
+  func markFolderTrashed(
+    _ groupURL: URL, eventID: FilingEvent.ID, trashedURL: URL, date: Date
+  ) {
     let unhandled = group(at: groupURL)?.rows.filter(\.isUnhandled) ?? []
     for row in unhandled where keep(row.id) {
       keptRows[row.id]?.mark = .trashed(
@@ -275,7 +282,8 @@ final class InboxLibrary {
     }
     trashedFolders[FileLocation.path(of: groupURL)] = TrashedGroup(
       groupURL: groupURL,
-      folder: TrashedFolder(trashedURL: trashedURL, date: date, rowIDs: unhandled.map(\.id)))
+      folder: TrashedFolder(
+        eventID: eventID, trashedURL: trashedURL, date: date, rowIDs: unhandled.map(\.id)))
     rebuildSections()
   }
 
@@ -299,11 +307,16 @@ final class InboxLibrary {
     trashedFolders.values.first { $0.folder.rowIDs.contains(id) }?.groupURL
   }
 
-  /// The URL of the trashed subfolder group whose folder lies at `trashedURL` in the Trash, if any.
-  func groupURL(ofFolderTrashedAt trashedURL: URL) -> URL? {
-    let path = FileLocation.path(of: trashedURL)
-    return trashedFolders.values.first { FileLocation.path(of: $0.folder.trashedURL) == path }?
-      .groupURL
+  /// The URL of the trashed subfolder group that the history event `eventID` moved to the Trash, if any.
+  func groupURL(ofFolderTrashedBy eventID: FilingEvent.ID) -> URL? {
+    trashedFolders.values.first { $0.folder.eventID == eventID }?.groupURL
+  }
+
+  /// Whether a folder is at `url` on disk.
+  static func folderExists(at url: URL) -> Bool {
+    var isDirectory: ObjCBool = false
+    return FileManager.default.fileExists(
+      atPath: url.path(percentEncoded: false), isDirectory: &isDirectory) && isDirectory.boolValue
   }
 
   /// Where `item`, a file below a subfolder of its inbox, lies once that subfolder is in the Trash at `trashedURL`.

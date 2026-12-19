@@ -10,9 +10,15 @@ import OSLog
 extension MainWindowModel {
   // MARK: Moving a folder to the Trash
 
-  /// Whether `group`'s subfolder can be moved to the Trash: it is still in its inbox, and the history is writable.
+  /// Whether `group`'s subfolder is in its inbox on disk: not trashed, and not gone (a group kept only for its filed
+  /// rows after the folder was removed outside docsort).
+  func isFolderInInbox(_ group: InboxGroup) -> Bool {
+    group.trashedFolder == nil && InboxLibrary.folderExists(at: group.url)
+  }
+
+  /// Whether `group`'s subfolder can be moved to the Trash: it is in its inbox, and the history is writable.
   func canTrash(_ group: InboxGroup) -> Bool {
-    group.trashedFolder == nil && filing.isHistoryWritable && !isFilingInProgress
+    isFolderInInbox(group) && filing.isHistoryWritable && !isFilingInProgress
   }
 
   /// Moves `group`'s subfolder to the Trash with everything in it, without confirmation (it can be undone).
@@ -50,7 +56,8 @@ extension MainWindowModel {
     }
     let heldSelection = isSelection(inGroupAt: request.groupURL, holding: rowIDs)
     inboxes.markFolderTrashed(
-      request.groupURL, trashedURL: outcome.record.trashedURL, date: outcome.event.date)
+      request.groupURL, eventID: outcome.event.id, trashedURL: outcome.record.trashedURL,
+      date: outcome.event.date)
     if heldSelection {
       if let last = rowIDs.last, let next = inboxes.nextUnhandledRow(after: last) {
         select(next.id)

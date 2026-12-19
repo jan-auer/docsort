@@ -46,6 +46,8 @@ nonisolated struct InboxRow: Hashable, Sendable, Identifiable {
 
 /// An inbox subfolder moved to the Trash in this session (Move Folder to Trash on its group row).
 nonisolated struct TrashedFolder: Hashable, Sendable {
+  /// The filing-history event that moved it to the Trash.
+  let eventID: FilingEvent.ID
   /// Where the folder lies in the Trash.
   let trashedURL: URL
   /// When it was moved to the Trash.
