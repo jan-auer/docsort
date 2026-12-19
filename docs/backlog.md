@@ -1,7 +1,7 @@
 # Backlog
 
-Ideas the user has stashed for later because they still need hashing out (decision `backlog`), and deferred work
-and known gaps from earlier reviews. A review finding goes in only when the user calls it out (decision
+Ideas the user has stashed for later because they still need hashing out (decision `backlog`), and, from earlier
+reviews, deferred work and known gaps. A review finding goes in only when the user calls it out (decision
 `review-findings`). Remove an item once it is built or no longer relevant. Newest group first.
 
 ## From the Google Drive investigation (2026-11-10)
