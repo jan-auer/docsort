@@ -19,7 +19,9 @@ and realizations go into code comments or brief commit bodies; only vital ones g
 "because it will loose context over time, i don't want it to do the research itself, or even work out details, but
 just coordinate." Its instructions live in the output style `.claude/output-styles/coordinator.md`, which only that
 conversation loads; everything else (sessions it starts, subagents) does the work by CLAUDE.md, "How we work". Named
-roles in CLAUDE.md were dropped as not recommended practice.
+roles in CLAUDE.md were dropped as not recommended practice. Who does what (2026-12-19): "coordinator always hands
+off. the worker should decide whether it needs further subagents or does work by itself. small stuff, it should do
+itself. coordinator never does anything except kick off stuff."
 
 ## native-swift-app
 
