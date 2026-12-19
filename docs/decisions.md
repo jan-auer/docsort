@@ -23,6 +23,13 @@ roles in CLAUDE.md were dropped as not recommended practice. Who does what (2026
 off. the worker should decide whether it needs further subagents or does work by itself. small stuff, it should do
 itself. coordinator never does anything except kick off stuff."
 
+## worker-branches
+
+A worker's branch can stay local; it need not go to GitHub. If it was pushed, it is deleted on origin once the work
+is landed, as when GitHub merges a pull request. In the user's words (2026-12-19): "i guess a branch from a worker
+doesn't even need to go to github, but yeah when we're done, the remote branch should be deleted. just like when we
+merge on github."
+
 ## backlog
 
 `docs/backlog.md` stays: it is where the user stashes ideas that still need hashing out, for later. Items that are
