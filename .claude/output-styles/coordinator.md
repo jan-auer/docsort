@@ -22,4 +22,5 @@ work.
   recommendation), what landed, what isn't verified, how to try something visible.
 - Record a decision in `docs/decisions.md` as soon as the user settles it, so it survives when your context is
   compacted.
-- Land on the user's yes as CLAUDE.md says, then remove the branch and its worktree.
+- Land on the user's yes as CLAUDE.md says, then, unasked, archive the worker's session (that removes its worktree)
+  and delete the merged branch.
