@@ -17,7 +17,7 @@ with `log show`: `/usr/bin/log stream --level info --predicate 'subsystem == "or
 
 ## UI tests
 
-Run one focused test, once, at the end (decision `targeted-ui-tests`):
+When to run them is decision `targeted-ui-tests`. The command, for one test:
 
 ```
 scripts/xctest.sh -only-testing:DocsortUITests/<Class>/<test>

@@ -67,7 +67,10 @@ final class DestinationPickerModel {
 
   /// Where the last reset placed the highlight, while the user has not changed the picker since; `nil` once they
   /// have. New inputs place the highlight there again, so a reset ends on the same row whether the inputs it goes
-  /// with (the recents of a move that advanced to the next file) arrive before or after it.
+  /// with (the recents of a move that advanced to the next file) arrive before or after it. They usually arrive after:
+  /// `MainWindowModel` hands the inputs over through an `Observations` loop, which delivers them on a later main-actor
+  /// turn than the change that caused them. Kept by row id instead, the highlight stayed on the previous top recent,
+  /// one row below the folder just used.
   @ObservationIgnored private var placementSinceReset: HighlightRequest?
 
   /// Text typed in the sidebar for the filter that the filter field has not received yet, because it has not taken

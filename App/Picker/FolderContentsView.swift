@@ -294,6 +294,8 @@ struct FolderContentsListing<FocusValue: Hashable>: View {
       .defaultScrollAnchor(.bottom)
       .focusable()
       .focusEffectDisabled()
+      // On the focusable view itself, not a container: SwiftUI would focus the container's first focusable
+      // descendant (the header's chevron, with keyboard navigation on), and the list's keys would never arrive.
       .focused(focus, equals: field)
       .onKeyPress(phases: .down, action: handle)
       .accessibilityIdentifier("folder-contents-list")

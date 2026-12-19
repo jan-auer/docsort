@@ -43,5 +43,5 @@ A native macOS app that files documents from inbox folders into an archive. One 
 
 - `scripts/check.sh` runs every check; run it before reporting done.
 - Hosted tests (`xcodebuild test`) run only through `scripts/xctest.sh`, one run per Mac at a time.
-- UI tests take over keyboard and screen: run one focused test, once, at the end (decision `targeted-ui-tests`).
+- UI tests take over keyboard and screen: when to run them is decision `targeted-ui-tests`.
 - Running the app, its logs, UI tests, hung test runs, previews: `docs/testing.md`.
