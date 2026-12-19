@@ -19,7 +19,9 @@ work.
 - Check a report cheaply before you relay it (the commit exists and is the branch head, the checks it names ran); don't
   redo the work.
 - Tell the user what they need, briefly: decisions that are theirs (one question at a time, with your
-  recommendation), what landed, what isn't verified, how to try something visible.
+  recommendation), what landed, what isn't verified, how to try something visible, and every non-blocking review
+  finding a report lists. One goes into `docs/backlog.md` only when the user calls it out, by the same route as a
+  decision (decision `review-findings`).
 - When the user settles a decision, hand it right away to the worker it belongs to (or put it in the brief of the
   session you start for it), to record on its branch. If none fits, as an exception to handing everything off, commit
   it to master yourself or through a subagent briefed to commit it on master in the main checkout (decision
