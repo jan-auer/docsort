@@ -25,6 +25,10 @@ nonisolated enum UndoableFiling: Sendable {
   case archiveRename(ArchiveRenameRequest, filedRows: [MarkedRow])
   /// A move to the Trash of an archive file from Folder contents; undo restores the marks of `filedRows`.
   case archiveTrash(ArchiveTrashRequest, filedRows: [MarkedRow])
+  /// A move to the Trash of an inbox subfolder with everything in it.
+  case folderTrash(FolderTrashRequest)
+  /// A Put Back of a trashed inbox subfolder; undo moves it to the Trash again.
+  case folderPutBack(FolderTrashRequest)
 
   /// The inbox row the action is about, which undo and redo select; `nil` for an archive file.
   var itemID: InboxItemID? {
@@ -33,7 +37,7 @@ nonisolated enum UndoableFiling: Sendable {
     case .moveBack(let request, _, _): request.itemID
     case .trash(let request): request.itemID
     case .putBack(let request, _, _): request.itemID
-    case .archiveRename, .archiveTrash: nil
+    case .archiveRename, .archiveTrash, .folderTrash, .folderPutBack: nil
     }
   }
 
@@ -48,6 +52,8 @@ nonisolated enum UndoableFiling: Sendable {
     case .putBack(let request, _, _): "Put Back of “\(request.originalName)”"
     case .archiveRename(let request, _): "Rename of “\(request.originalName)”"
     case .archiveTrash(let request, _): "Move to Trash of “\(request.originalName)”"
+    case .folderTrash(let request): "Move to Trash of “\(request.name)”"
+    case .folderPutBack(let request): "Put Back of “\(request.name)”"
     }
   }
 }
@@ -151,6 +157,13 @@ extension MainWindowModel {
         _ = try await filing.undo(eventID: eventID)
         restoreMarks(of: filedRows)
         picker.reloadContents(selecting: request.url)
+      case .folderTrash(let request):
+        guard let eventID = event(in: ticket, for: action, step: "undone") else { return }
+        _ = try await filing.undo(eventID: eventID)
+        showFolderReturned(request.groupURL)
+      case .folderPutBack(let request):
+        let outcome = try await trashFolder(of: request)
+        redoTicket.eventID = outcome.event.id
       }
       if let returnedRowID { showReturned(returnedRowID) }
       // The file left the folder Folder contents may show, which the panel reset doesn't list again.
@@ -205,6 +218,13 @@ extension MainWindowModel {
         let outcome = try await filing.trash(request.url)
         undoTicket.eventID = outcome.event.id
         applyTrash(outcome, selectingAfterwards: request.selectionAfter)
+      case .folderTrash(let request):
+        let outcome = try await trashFolder(of: request)
+        undoTicket.eventID = outcome.event.id
+      case .folderPutBack(let request):
+        guard let eventID = event(in: ticket, for: action, step: "redone") else { return }
+        _ = try await filing.undo(eventID: eventID)
+        showFolderReturned(request.groupURL)
       }
     } catch {
       Logger.filing.error(

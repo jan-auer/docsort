@@ -217,6 +217,49 @@ struct InboxChangeTests {
     #expect(InboxChange.changes(from: before, to: after, excluding: own) == [])
   }
 
+  @Test(
+    "leaves out the items below a folder docsort trashed, and below it once docsort put it back")
+  func excludesItemsOfOwnFolder() throws {
+    let inbox = try TemporaryDirectory()
+    let trash = try TemporaryDirectory()
+    try inbox.createFile("scan-1.pdf", modified: testDate(10))
+    try inbox.createFile("Ordner/Invoice.pdf", modified: testDate(20))
+    try inbox.createFile("Ordner/Belege/Receipt.pdf", modified: testDate(30))
+    let folder = inbox.url.appending(path: "Ordner")
+    let trashedFolder = trash.url.appending(path: "Ordner")
+    let listed = try scanner.scan(inbox.url)
+
+    try FileManager.default.moveItem(at: folder, to: trashedFolder)
+    let trashed = try scanner.scan(inbox.url)
+    let removal = OwnChanges(removals: [OwnChanges.path(of: folder)], arrivals: [])
+    #expect(InboxChange.changes(from: listed, to: trashed, excluding: removal) == [])
+
+    try FileManager.default.moveItem(at: trashedFolder, to: folder)
+    let putBack = try scanner.scan(inbox.url)
+    let arrival = OwnChanges(removals: [], arrivals: [OwnChanges.path(of: folder)])
+    #expect(InboxChange.changes(from: trashed, to: putBack, excluding: arrival) == [])
+  }
+
+  @Test("an own change at a path does not cover a sibling whose name starts with it")
+  func ownFolderChangeKeepsSiblings() throws {
+    let inbox = try TemporaryDirectory()
+    let trash = try TemporaryDirectory()
+    try inbox.createFile("Ordner/Invoice.pdf", modified: testDate(20))
+    try inbox.createFile("Ordner 2/Receipt.pdf", modified: testDate(30))
+    let folder = inbox.url.appending(path: "Ordner")
+    let listed = try scanner.scan(inbox.url)
+
+    try FileManager.default.moveItem(at: folder, to: trash.url.appending(path: "Ordner"))
+    try FileManager.default.removeItem(at: inbox.url.appending(path: "Ordner 2"))
+    let after = try scanner.scan(inbox.url)
+
+    let own = OwnChanges(removals: [OwnChanges.path(of: folder)], arrivals: [])
+    #expect(
+      InboxChange.changes(from: listed, to: after, excluding: own) == [
+        .removed(try item("Receipt.pdf", in: listed))
+      ])
+  }
+
   @Test("leaves out a rename docsort made in place")
   func excludesOwnRename() throws {
     let inbox = try TemporaryDirectory()

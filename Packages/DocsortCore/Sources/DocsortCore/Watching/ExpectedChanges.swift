@@ -5,9 +5,10 @@ import Synchronization
 ///
 /// For the filing service only; the UI never names these.
 public enum ExpectedChange: Hashable, Sendable {
-  /// docsort removed the item at this path from an inbox (moved it out, or trashed it).
+  /// docsort removed the item at this path from an inbox (moved it out, or trashed it); for a folder, with everything
+  /// in it.
   case removal(of: URL)
-  /// docsort put an item at this path in an inbox (undo, move back).
+  /// docsort put an item at this path in an inbox (undo, move back); for a folder, with everything in it.
   case arrival(at: URL)
 }
 

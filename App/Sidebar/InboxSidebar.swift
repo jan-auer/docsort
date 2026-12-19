@@ -92,9 +92,7 @@ struct InboxSidebar: View {
                   .contextMenu { rowMenu(for: row.id) }
               }
             } label: {
-              Label(group.name, systemImage: "folder")
-                .lineLimit(1)
-                .truncationMode(.middle)
+              groupLabel(for: group)
                 .tag(SidebarRowID.group(group.url))
                 .accessibilityIdentifier("sidebar-group")
                 .contextMenu { groupMenu(for: group) }
@@ -139,12 +137,42 @@ struct InboxSidebar: View {
     }
   }
 
-  /// The context menu of a subfolder's group row (decision `inbox-folder-menu`): Open in Finder, Reveal in Finder and
-  /// Copy Path.
+  /// A subfolder's disclosure label: a folder icon and its name, or, once the folder is in the Trash, a trash icon and
+  /// its name struck through, as trashed file rows show.
+  private func groupLabel(for group: InboxGroup) -> some View {
+    let isTrashed = group.trashedFolder != nil
+    return Label {
+      Text(group.name)
+        .strikethrough(isTrashed)
+        .foregroundStyle(isTrashed ? .secondary : .primary)
+    } icon: {
+      if isTrashed {
+        Image(systemName: "trash")
+          .foregroundStyle(.secondary)
+      } else {
+        Image(systemName: "folder")
+      }
+    }
+    .lineLimit(1)
+    .truncationMode(.middle)
+    .help(isTrashed ? "\(group.name) (moved to the Trash)" : group.name)
+    .accessibilityValue(isTrashed ? "trashed" : "")
+  }
+
+  /// The context menu of a subfolder's group row (decision `inbox-folder-menu`): Open in Finder, Reveal in Finder,
+  /// Copy Path and Move Folder to Trash; Put Back alone once the folder is in the Trash.
   @ViewBuilder private func groupMenu(for group: InboxGroup) -> some View {
-    Button("Open in Finder") { FileActions.open(group.url) }
-    Button("Reveal in Finder") { FileActions.revealInFinder(group.url) }
-    Button("Copy Path") { FileActions.copy(FileLocation.path(of: group.url)) }
+    if group.trashedFolder == nil {
+      Button("Open in Finder") { FileActions.open(group.url) }
+      Button("Reveal in Finder") { FileActions.revealInFinder(group.url) }
+      Button("Copy Path") { FileActions.copy(FileLocation.path(of: group.url)) }
+      Divider()
+      Button("Move Folder to Trash") { model.trash(group) }
+        .disabled(!model.canTrash(group))
+    } else {
+      Button("Put Back") { model.putBack(group) }
+        .disabled(!model.canPutBack(group))
+    }
   }
 
   private func expansion(of group: InboxGroup) -> Binding<Bool> {

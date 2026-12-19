@@ -15,7 +15,8 @@ import Observation
 /// Files filed or trashed in this session are marked (`setMark`) by `InboxItemID`. A marked file that is no longer on
 /// disk keeps its row, in its old place, across rescans (decision `inbox-and-history-behaviour`: the list never
 /// shuffles). Removing the mark (for undo, Move Back and Put Back) keeps the row until the next scan finds the file
-/// back on disk.
+/// back on disk. A subfolder moved to the Trash (`markFolderTrashed`) marks its group and its unhandled files the same
+/// way (decision `inbox-folder-menu`), until `unmarkTrashedFolder`.
 ///
 /// Like the other libraries it uses only Foundation, Observation and DocsortCore.
 @Observable
@@ -30,8 +31,10 @@ final class InboxLibrary {
   /// Rows to keep showing: marked files, files with an operation in flight, and unmarked ones until the next scan of
   /// their inbox.
   @ObservationIgnored private var keptRows: [InboxItemID: KeptRow] = [:]
-  /// Rows whose file an operation is moving out of its inbox right now (`keepingRow(_:during:)`).
+  /// Rows whose file an operation is moving out of its inbox right now (`keepingRows(_:during:)`).
   @ObservationIgnored private var pinnedRows: Set<InboxItemID> = []
+  /// Subfolders moved to the Trash in this session, by the path (`FileLocation.path(of:)`) of their group's URL.
+  @ObservationIgnored private var trashedFolders: [String: TrashedGroup] = [:]
   /// The rows of `sections` by identity, with the label of their section. Observed like `sections`, so a view that
   /// looks up one row (the selected file) follows its changes.
   private var rowsByID: [InboxItemID: (row: InboxRow, sectionLabel: String)] = [:]
@@ -216,11 +219,22 @@ final class InboxLibrary {
   func keepingRow<T, E: Error>(
     _ id: InboxItemID, during operation: () async throws(E) -> T
   ) async throws(E) -> T {
-    if keptRows[id] == nil, let kept = keptRow(for: id) {
-      keptRows[id] = kept
+    try await keepingRows([id], during: operation)
+  }
+
+  /// Runs `operation`, which moves the files `ids` out of their inbox at once (a subfolder going to the Trash), keeping
+  /// their rows while it runs; see `keepingRow(_:during:)`.
+  func keepingRows<T, E: Error>(
+    _ ids: [InboxItemID], during operation: () async throws(E) -> T
+  ) async throws(E) -> T {
+    let newlyPinned = ids.filter { !pinnedRows.contains($0) }
+    for id in newlyPinned {
+      if keptRows[id] == nil, let kept = keptRow(for: id) {
+        keptRows[id] = kept
+      }
+      pinnedRows.insert(id)
     }
-    pinnedRows.insert(id)
-    defer { pinnedRows.remove(id) }
+    defer { pinnedRows.subtract(newlyPinned) }
     return try await operation()
   }
 
@@ -233,15 +247,79 @@ final class InboxLibrary {
       rebuildSections()
       return
     }
-    if keptRows[id] == nil {
-      guard let kept = keptRow(for: id) else {
-        Logger.inbox.error("Cannot mark \(id, privacy: .private): no such row")
-        return
-      }
-      keptRows[id] = kept
-    }
+    guard keep(id) else { return }
     keptRows[id]?.mark = mark
     rebuildSections()
+  }
+
+  /// Makes sure the row `id` is kept across scans; `false` (logged) when no section lists it.
+  private func keep(_ id: InboxItemID) -> Bool {
+    guard keptRows[id] == nil else { return true }
+    guard let kept = keptRow(for: id) else {
+      Logger.inbox.error("Cannot mark \(id, privacy: .private): no such row")
+      return false
+    }
+    keptRows[id] = kept
+    return true
+  }
+
+  // MARK: Trashed folders
+
+  /// Marks the subfolder group at `groupURL` as moved to the Trash at `date`, where it lies at `trashedURL`, and its
+  /// unhandled files as trashed with it, each at its place inside the trashed folder. Filed rows keep their marks.
+  func markFolderTrashed(_ groupURL: URL, trashedURL: URL, date: Date) {
+    let unhandled = group(at: groupURL)?.rows.filter(\.isUnhandled) ?? []
+    for row in unhandled where keep(row.id) {
+      keptRows[row.id]?.mark = .trashed(
+        trashedURL: Self.place(of: row.item, inFolderTrashedAt: trashedURL), date: date)
+    }
+    trashedFolders[FileLocation.path(of: groupURL)] = TrashedGroup(
+      groupURL: groupURL,
+      folder: TrashedFolder(trashedURL: trashedURL, date: date, rowIDs: unhandled.map(\.id)))
+    rebuildSections()
+  }
+
+  /// Unmarks the trashed subfolder group at `groupURL` and the files trashed with it, after the folder came back
+  /// (undo, Put Back), and returns those files. Their rows stay until the next scan of their inbox, like any unmarked
+  /// row. Returns an empty list when the group is not marked trashed.
+  @discardableResult
+  func unmarkTrashedFolder(_ groupURL: URL) -> [InboxItemID] {
+    guard let trashed = trashedFolders.removeValue(forKey: FileLocation.path(of: groupURL)) else {
+      return []
+    }
+    for id in trashed.folder.rowIDs {
+      keptRows[id]?.mark = nil
+    }
+    rebuildSections()
+    return trashed.folder.rowIDs
+  }
+
+  /// The URL of the trashed subfolder group the file `id` was trashed with, if it was.
+  func groupURL(ofFolderTrashedWith id: InboxItemID) -> URL? {
+    trashedFolders.values.first { $0.folder.rowIDs.contains(id) }?.groupURL
+  }
+
+  /// The URL of the trashed subfolder group whose folder lies at `trashedURL` in the Trash, if any.
+  func groupURL(ofFolderTrashedAt trashedURL: URL) -> URL? {
+    let path = FileLocation.path(of: trashedURL)
+    return trashedFolders.values.first { FileLocation.path(of: $0.folder.trashedURL) == path }?
+      .groupURL
+  }
+
+  /// Where `item`, a file below a subfolder of its inbox, lies once that subfolder is in the Trash at `trashedURL`.
+  private static func place(of item: InboxItem, inFolderTrashedAt trashedURL: URL) -> URL {
+    let foldersInside = (item.subfolderPath ?? "").split(separator: "/").dropFirst()
+    var place = trashedURL
+    for folder in foldersInside {
+      place.append(path: String(folder), directoryHint: .isDirectory)
+    }
+    return place.appending(path: item.name)
+  }
+
+  /// A trashed subfolder with the URL of its group.
+  private struct TrashedGroup {
+    let groupURL: URL
+    let folder: TrashedFolder
   }
 
   // MARK: Lookup
@@ -249,6 +327,18 @@ final class InboxLibrary {
   /// The row of the file `id`, or `nil` when no section lists it.
   func row(for id: InboxItemID) -> InboxRow? {
     rowsByID[id]?.row
+  }
+
+  /// The subfolder group at `url` (any spelling of the location), or `nil` when no section lists one there.
+  func group(at url: URL) -> InboxGroup? {
+    let path = FileLocation.path(of: url)
+    for section in sections {
+      guard case .listing(let entries, _) = section.content else { continue }
+      for case .group(let group) in entries where FileLocation.path(of: group.url) == path {
+        return group
+      }
+    }
+    return nil
   }
 
   /// The rows marked as filed as the filing history's document `documentID`, in display order.
@@ -355,8 +445,20 @@ final class InboxLibrary {
       for kept in missing {
         insert(kept, into: &entries)
       }
+      if !trashedFolders.isEmpty {
+        entries = entries.map(markingTrashedFolder)
+      }
       return .listing(entries, problems: listing.problems)
     }
+  }
+
+  /// `entry` with its group marked trashed when its subfolder went to the Trash in this session.
+  private func markingTrashedFolder(_ entry: InboxSectionEntry) -> InboxSectionEntry {
+    guard case .group(var group) = entry,
+      let trashed = trashedFolders[FileLocation.path(of: group.url)]
+    else { return entry }
+    group.trashedFolder = trashed.folder
+    return .group(group)
   }
 
   private func entry(for entry: InboxEntry) -> InboxSectionEntry {

@@ -277,6 +277,9 @@ and **Move Folder to Trash** (decision `inbox-folder-menu`). Inbox section heade
   focus returns to the sidebar; otherwise it stays put.
 - **Put Back** replaces Move Folder to Trash on a trashed folder and restores it with what was trashed; ⌘Z and History
   do the same. History shows the trash as one entry for the folder.
+- A file trashed with its folder shows Put Back too; it puts the whole folder back.
+- Move Back of a file filed from a folder that is now in the Trash recreates the folder with just that file; the
+  trashed folder then can't be put back until that place is free again.
 - A folder emptied by filing or trashing its files stays on disk; folders are trashed only on request.
 
 ## Files handled this session

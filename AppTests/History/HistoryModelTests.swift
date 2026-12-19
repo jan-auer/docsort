@@ -434,4 +434,37 @@ struct HistoryModelTests {
     #expect(!exists(renamed.movedURL))
     #expect(history.statusMessage?.contains("inbox") == false)
   }
+
+  @Test(
+    "A trashed inbox folder is one entry; Put Back from History restores it and unmarks its rows")
+  func putBackTrashedFolder() async throws {
+    let environment = try TestFolderEnvironment()
+    defer { environment.remove() }
+    let folder = environment.webDownloads.appending(
+      path: "Uni Westerholm", directoryHint: .isDirectory)
+    let fee = try writeInboxFile(
+      named: "Rechnung_Collegegeld_1e-termijn.pdf", in: folder, date: october2033(7))
+    let history = try await historyModel(on: environment)
+    let mainWindow = history.mainWindow
+    let feeRow = try #require(mainWindow.inboxes.orderedRows.first)
+    let group = try #require(mainWindow.inboxes.group(at: folder))
+    mainWindow.trash(group)
+    try await waitUntil { mainWindow.inboxes.group(at: folder)?.trashedFolder != nil }
+
+    await history.refresh()
+
+    let entry = try #require(history.entries.last)
+    #expect(history.entries.count == 1)
+    #expect(entry.kind == .trashed)
+    #expect(entry.originalName == "Uni Westerholm")
+    #expect(entry.inboxName == "Web-Downloads")
+    #expect(history.returnAction(for: entry) == .putBack)
+
+    await history.returnToInbox(entry)
+
+    #expect(history.alert == nil)
+    #expect(exists(fee))
+    #expect(mainWindow.inboxes.group(at: folder)?.trashedFolder == nil)
+    #expect(mainWindow.inboxes.row(for: feeRow.id)?.mark == nil)
+  }
 }
