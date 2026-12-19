@@ -407,4 +407,23 @@ struct FilingServiceTests {
     _ = try await service.trash(scan)
     #expect(FileManager.default.fileExists(atPath: historyURL.path(percentEncoded: false)))
   }
+
+  /// 5 March 2034, 06:07:08 UTC.
+  private static let setAsideDate: Date = {
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = .gmt
+    return calendar.date(
+      from: DateComponents(year: 2034, month: 3, day: 5, hour: 6, minute: 7, second: 8))!
+  }()
+
+  @Test(
+    "A set-aside history is named with its date and time in the user's time zone, on a 24-hour clock",
+    arguments: [
+      (0, "2034-03-05-060708"), (-6, "2034-03-05-000708"), (-8, "2034-03-04-220708"),
+      (9, "2034-03-05-150708"),
+    ])
+  func setAsideTimestamp(hoursFromGMT: Int, expected: String) throws {
+    let timeZone = try #require(TimeZone(secondsFromGMT: hoursFromGMT * 3600))
+    #expect(FilingService.setAsideTimestamp(for: Self.setAsideDate, in: timeZone) == expected)
+  }
 }

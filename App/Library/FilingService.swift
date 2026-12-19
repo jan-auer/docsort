@@ -360,7 +360,8 @@ actor FilingService {
     guard unreadableError != nil else { return currentStatus }
     let fileURL = store.fileURL
     let setAsideURL = fileURL.deletingLastPathComponent().appending(
-      path: "FilingHistory-unreadable-\(Self.timestamp(Date())).json", directoryHint: .notDirectory)
+      path: "FilingHistory-unreadable-\(Self.setAsideTimestamp(for: Date(), in: .current)).json",
+      directoryHint: .notDirectory)
     do {
       try FileManager.default.moveItem(at: fileURL, to: setAsideURL)
     } catch {
@@ -435,11 +436,16 @@ actor FilingService {
     }
   }
 
-  /// `date` as `yyyy-MM-dd-HHmmss` in the current time zone.
-  private static func timestamp(_ date: Date) -> String {
-    let formatter = DateFormatter()
-    formatter.locale = Locale(identifier: "en_US_POSIX")
-    formatter.dateFormat = "yyyy-MM-dd-HHmmss"
-    return formatter.string(from: date)
+  /// `date` as `yyyy-MM-dd-HHmmss` in `timeZone`, for the name of a history set aside: Gregorian, 24-hour, ASCII
+  /// digits, whatever the user's locale and calendar.
+  static func setAsideTimestamp(for date: Date, in timeZone: TimeZone) -> String {
+    let hour = Date.FormatStyle.Symbol.VerbatimHour.twoDigits(
+      clock: .twentyFourHour, hourCycle: .zeroBased)
+    let format: Date.FormatString =
+      "\(year: .padded(4))-\(month: .twoDigits)-\(day: .twoDigits)-\(hour: hour)\(minute: .twoDigits)\(second: .twoDigits)"
+    return Date.VerbatimFormatStyle(
+      format: format, locale: Locale(identifier: "en_US_POSIX"), timeZone: timeZone,
+      calendar: Calendar(identifier: .gregorian)
+    ).format(date)
   }
 }
