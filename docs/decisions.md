@@ -38,6 +38,12 @@ coordinator may, as an exception to `agent-process`, commit it to master itself 
 words (2026-12-20): "i guess edge case we can commit to master from coordinator too, as exception. or spawn a subagent
 for that little bit. more important that my decision makes it in"
 
+## main-checkout-after-landing
+
+After landing, the coordinator brings the main checkout up to date with the landed `master` (a fast-forward), as an
+exception to `agent-process`. In the user's words (2026-12-20): "coordinator should be allowed to update main checkout
+after landing".
+
 ## review-findings
 
 Non-blocking review findings a worker reports reach the user; the coordinator passes them on. Workers need not list

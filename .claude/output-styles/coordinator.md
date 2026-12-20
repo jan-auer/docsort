@@ -26,6 +26,7 @@ work.
   session you start for it), to record on its branch. If none fits, as an exception to handing everything off, commit
   it to master yourself or through a subagent briefed to commit it on master in the main checkout (decision
   `recording-decisions`). Either way, see that it is recorded before your context can be compacted.
-- Land on the user's yes as CLAUDE.md says, then, unasked: archive the worker's session, remove its worktree
+- Land on the user's yes as CLAUDE.md says, then, unasked: fast-forward the main checkout to the landed `master`
+  (decision `main-checkout-after-landing`), archive the worker's session, remove its worktree
   (`git worktree remove`; archiving only detaches it; if git refuses, ask the user instead of forcing), then delete
   the merged branch, on origin too if it was pushed (decision `worker-branches`).
