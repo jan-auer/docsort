@@ -254,7 +254,8 @@ The panel checks the target path while you type the name:
 - **Move to Trash**: ⌘⌫ on the selected file (outside text fields, where ⌘⌫ edits text). No confirmation dialog,
   matching Finder, because it is undoable. The row stays in place with a trash icon and struck-through name. **Put
   Back** (⌘Z, or context menu) restores it.
-- **Open** in the default app: ⌘O. Works for unfiled and filed files (filed files open from their new location).
+- **Open** in the default app: ⌘O. Works for unfiled, filed and trashed files (filed files open from their new
+  location, trashed files from the Trash).
 - **Reveal in Finder**: ⌥⌘R. Same rule.
 - **Open Destination in Finder**: ⇧⌘O opens the filing panel's chosen folder (else the highlighted one) in a Finder
   window. Disabled for a pending new folder, which is not on disk yet.
@@ -267,7 +268,8 @@ The panel checks the target path while you type the name:
 
 Right-clicking a subfolder's group row in the sidebar offers **Open in Finder**, **Reveal in Finder**, **Copy Path**
 and **Move Folder to Trash** (decision `inbox-folder-menu`). Inbox section headers have no menu. A file row's menu
-offers **Copy Path** too: the file's inbox path while unhandled, its archive path once filed.
+offers **Copy Path** too: the file's inbox path while unhandled, its archive path once filed, its place in the Trash
+once trashed.
 
 - **Move Folder to Trash** trashes the folder as it is on disk, hidden leftovers included, at once and without
   confirmation, even with unfiled files inside: it is undoable. Files already filed are in the archive and are not
@@ -308,7 +310,9 @@ filed file a two-step detour.
 
 A trashed file shows the same banner in the same place and layout: a trash icon, "Moved to Trash · today 09:41", and a
 small bordered **Put Back** button at its trailing end (tooltip "Put back in Web-Downloads (⌥⌘Z)"), which returns the
-file to its inbox under its original name. The picker and name field below stay inactive for a trashed file.
+file to its inbox under its original name. The picker and name field below stay inactive for a trashed file. The
+preview, Quick Look and the row's Open, Reveal in Finder and Copy Path show or act on the file where it lies in the
+Trash (decision `trashed-file-preview`).
 
 A filed row stays checked off for the session even if its archive copy is later moved, renamed or deleted by someone
 else (History then shows "Moved or deleted since"). An unfiled inbox file that someone else moves away simply

@@ -65,9 +65,11 @@ struct InboxRowView: View {
     }
   }
 
-  /// The name shown: the new name once filed, the inbox name otherwise.
+  /// The name shown: the new name once filed, the inbox name otherwise, also once trashed (the Trash may have renamed
+  /// the file to make room).
   private var shownName: String {
-    row.currentURL.lastPathComponent
+    if case .filed(let newURL, _, _, _) = row.mark { return newURL.lastPathComponent }
+    return row.item.name
   }
 
   private var tooltip: String {

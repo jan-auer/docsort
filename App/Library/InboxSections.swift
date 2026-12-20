@@ -34,10 +34,14 @@ nonisolated struct InboxRow: Hashable, Sendable, Identifiable {
   /// The file's identity.
   var id: InboxItemID { InboxItemID(item) }
 
-  /// Where the file is now: its archive location once filed, otherwise its inbox location.
+  /// Where the file is now: its archive location once filed, its place in the Trash once trashed, otherwise its inbox
+  /// location.
   var currentURL: URL {
-    if case .filed(let newURL, _, _, _) = mark { return newURL }
-    return item.url
+    switch mark {
+    case .filed(let newURL, _, _, _): newURL
+    case .trashed(let trashedURL, _): trashedURL
+    case nil: item.url
+    }
   }
 
   /// Whether the file is still waiting to be filed.
