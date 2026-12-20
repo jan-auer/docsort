@@ -7,7 +7,7 @@ import SwiftUI
 nonisolated struct SelectedFile: Hashable, Sendable {
   /// The file's identity.
   let id: InboxItemID
-  /// The file's current location: in the inbox, or in the archive once filed.
+  /// The file's current location: in the inbox, in the archive once filed, or in the Trash once trashed.
   let url: URL
   /// The name the file had in the inbox, with its extension.
   let originalName: String
@@ -18,9 +18,10 @@ nonisolated struct SelectedFile: Hashable, Sendable {
   /// What happened to the file in this session; `nil` while it is unhandled.
   let mark: InboxItemMark?
 
-  /// The file's current name with its extension: its inbox name until it is filed, then its name in the archive.
+  /// The file's current name with its extension: its inbox name until it is filed, then its name in the archive. A
+  /// trashed file keeps its inbox name, as its row shows it, even when the Trash renamed it to make room.
   var name: String {
-    url.lastPathComponent
+    isTrashed ? originalName : url.lastPathComponent
   }
 
   /// Whether the file was moved to the Trash in this session.

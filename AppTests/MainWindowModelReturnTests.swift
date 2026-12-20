@@ -195,6 +195,26 @@ struct MainWindowModelReturnTests {
     try await waitUntil { model.inboxes.row(for: row.id)?.mark == nil }
   }
 
+  @Test("A file trashed in docsort is shown, opened and revealed where it lies in the Trash")
+  func trashedFileIsAtItsPlaceInTheTrash() async throws {
+    let environment = try TestFolderEnvironment()
+    defer { environment.remove() }
+    _ = try writeInboxFile(
+      named: "2033-10-11_Optik Klarblick.pdf", in: environment.scanner, date: october2033(11))
+    let model = try await TestWindow.open(on: environment).model
+    let row = try #require(model.inboxes.orderedRows.first)
+    model.trash(try #require(model.file(row.id)))
+    try await waitUntil { model.inboxes.row(for: row.id)?.mark?.isTrashed == true }
+
+    guard case .trashed(let trashedURL, _) = model.inboxes.row(for: row.id)?.mark else {
+      Issue.record("The row is not marked trashed")
+      return
+    }
+    let file = try #require(model.file(row.id))
+    #expect(FileLocation.path(of: file.url) == FileLocation.path(of: trashedURL))
+    #expect(FileManager.default.fileExists(atPath: file.url.path(percentEncoded: false)))
+  }
+
   @Test(
     "A filed file can be moved again only once its name or folder changes; renaming it keeps it selected under its new name"
   )

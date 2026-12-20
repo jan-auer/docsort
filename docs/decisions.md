@@ -216,3 +216,9 @@ The filing panel's controls (search field, name field, lists) stay standard, wit
 to the navigation layer (toolbar, sidebars, inspectors) floating over content; the panel is content on an opaque
 background, so glass there adds nothing and reads as an imitation. Reason: the user's choice after trying a glass
 search field on screen (2026-11-09; see the log).
+
+## trashed-file-preview
+
+Selecting a file docsort moved to the Trash previews it where it now lies in the Trash, as a filed file previews from
+its new folder; Open and Reveal in Finder act on it there too. Reason: the user's choice (2026-12-20) after the
+preview said such a file "was moved or deleted outside docsort", which was not the case.
