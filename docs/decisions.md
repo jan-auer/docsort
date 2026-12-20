@@ -220,5 +220,6 @@ search field on screen (2026-11-09; see the log).
 ## trashed-file-preview
 
 Selecting a file docsort moved to the Trash previews it where it now lies in the Trash, as a filed file previews from
-its new folder; Open and Reveal in Finder act on it there too. Reason: the user's choice (2026-12-20) after the
-preview said such a file "was moved or deleted outside docsort", which was not the case.
+its new folder; Open and Reveal in Finder act on it there too. So do Quick Look (Space) and the row's context menu
+(Open, Reveal in Finder, Copy Path): "Yes, include them". Reason: the user's choice (2026-12-20) after the preview
+said such a file "was moved or deleted outside docsort", which was not the case.

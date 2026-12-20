@@ -1,11 +1,10 @@
 import Foundation
 
 /// The inbox sidebar as a list the Quick Look panel follows: the selected file, moved by ↑ ↓ in the panel through
-/// the sidebar's files as its own arrow keys do (Previous File / Next File). A trashed file shows nothing.
+/// the sidebar's files as its own arrow keys do (Previous File / Next File). A trashed file shows from the Trash.
 extension MainWindowModel: QuickLookSource {
   var quickLookURL: URL? {
-    guard let selectedFile, !selectedFile.isTrashed else { return nil }
-    return selectedFile.url
+    selectedFile?.url
   }
 
   func moveQuickLookSelection(by offset: Int) {

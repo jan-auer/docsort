@@ -195,7 +195,9 @@ struct MainWindowModelReturnTests {
     try await waitUntil { model.inboxes.row(for: row.id)?.mark == nil }
   }
 
-  @Test("A file trashed in docsort is shown, opened and revealed where it lies in the Trash")
+  @Test(
+    "A file trashed in docsort is shown, opened, revealed and quick-looked where it lies in the Trash"
+  )
   func trashedFileIsAtItsPlaceInTheTrash() async throws {
     let environment = try TestFolderEnvironment()
     defer { environment.remove() }
@@ -213,6 +215,10 @@ struct MainWindowModelReturnTests {
     let file = try #require(model.file(row.id))
     #expect(FileLocation.path(of: file.url) == FileLocation.path(of: trashedURL))
     #expect(FileManager.default.fileExists(atPath: file.url.path(percentEncoded: false)))
+
+    model.select(row.id)
+    let quickLookURL = try #require(model.quickLookURL)
+    #expect(FileLocation.path(of: quickLookURL) == FileLocation.path(of: trashedURL))
   }
 
   @Test(

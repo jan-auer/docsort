@@ -268,7 +268,8 @@ The panel checks the target path while you type the name:
 
 Right-clicking a subfolder's group row in the sidebar offers **Open in Finder**, **Reveal in Finder**, **Copy Path**
 and **Move Folder to Trash** (decision `inbox-folder-menu`). Inbox section headers have no menu. A file row's menu
-offers **Copy Path** too: the file's inbox path while unhandled, its archive path once filed.
+offers **Copy Path** too: the file's inbox path while unhandled, its archive path once filed, its place in the Trash
+once trashed.
 
 - **Move Folder to Trash** trashes the folder as it is on disk, hidden leftovers included, at once and without
   confirmation, even with unfiled files inside: it is undoable. Files already filed are in the archive and are not
@@ -310,7 +311,8 @@ filed file a two-step detour.
 A trashed file shows the same banner in the same place and layout: a trash icon, "Moved to Trash · today 09:41", and a
 small bordered **Put Back** button at its trailing end (tooltip "Put back in Web-Downloads (⌥⌘Z)"), which returns the
 file to its inbox under its original name. The picker and name field below stay inactive for a trashed file. The
-preview shows the file where it lies in the Trash (decision `trashed-file-preview`).
+preview, Quick Look and the row's Open, Reveal in Finder and Copy Path show or act on the file where it lies in the
+Trash (decision `trashed-file-preview`).
 
 A filed row stays checked off for the session even if its archive copy is later moved, renamed or deleted by someone
 else (History then shows "Moved or deleted since"). An unfiled inbox file that someone else moves away simply
